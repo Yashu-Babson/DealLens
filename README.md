@@ -1,0 +1,38 @@
+# DealLens Deal Screen (prototype)
+
+Pre-LOI deal screening for searchers. One deal, four lenses: lender, investor, buyer, seller.
+
+**Try it:** https://yashu-babson.github.io/DealLens/
+
+## What it does
+
+- **Your buy box first.** Each deal is tested against your own criteria, not an industry average.
+- **Four lenses.** The same numbers, read the way a lender, an investor, the buyer and the seller will each read them.
+- **Your earnings, not the seller's.** An add-back table reruns every check on the earnings you accept.
+- **A source on every claim.** Memorandum, broker, owner, lender or your own estimate.
+- **A deal brief.** Two pages, exported as a PDF, to send to an investor or a lender.
+- **A journal.** Every deal you screened and why you moved on or went deeper.
+
+## How to use it
+
+1. Open the page and choose whether you already have a buy box.
+2. Load a sample deal, or type in revenue, earnings and asking price from a listing.
+3. Read the four lenses, then export the deal brief.
+
+## Your data
+
+The page runs entirely in your browser. Nothing you type is sent to a server. Inputs are saved in your browser's local storage, and you can export or clear them at any time.
+
+## Status
+
+This is a working prototype (version 1.2), not a finished product. The sample deals use illustrative numbers. The loan terms and tests are simplified, and nothing here is financial, legal or tax advice.
+
+It is a single HTML file. The PDF export uses [html2canvas](https://html2canvas.hertzen.com/) and [jsPDF](https://github.com/parallax/jsPDF), both included in the file under their own licences.
+
+## About
+
+Designed and tested by Yashu Huang (HEC Paris MBA 2027, on exchange at Babson College), and built with an AI coding assistant.
+
+Feedback is very welcome: yhuang7@babson.edu
+
+© 2026 Yashu Huang. All rights reserved.
