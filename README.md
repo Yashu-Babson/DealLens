@@ -27,7 +27,16 @@ The page runs entirely in your browser. Nothing you type is sent to a server. In
 
 This is a working prototype (version 1.2), not a finished product. The sample deals use illustrative numbers. The loan terms and tests are simplified, and nothing here is financial, legal or tax advice.
 
-It is a single HTML file. The PDF export uses [html2canvas](https://html2canvas.hertzen.com/) and [jsPDF](https://github.com/parallax/jsPDF), both included in the file under their own licences.
+## How the code is laid out
+
+| File | What it holds |
+|---|---|
+| `index.html` | The page: the buy box, the deal form and the result panels |
+| `css/style.css` | How it looks |
+| `js/app.js` | The model and the logic: loan sizing, the four lenses, the journal, the deal brief |
+| `vendor/` | Two libraries used for the PDF export, [html2canvas](https://html2canvas.hertzen.com/) and [jsPDF](https://github.com/parallax/jsPDF), under their own licences |
+
+There is no build step and no server. Open `index.html` in a browser, or use the link above.
 
 ## About
 
