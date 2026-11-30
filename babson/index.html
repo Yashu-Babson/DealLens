@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DealLens Deal Screen · Babson simulation edition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<div class="wrap">
+<header>
+  <div>
+    <div class="eyebrow">DealLens · Babson simulation edition</div>
+    <h1>Deal Screen</h1>
+    <p class="sub" id="hsub">Check a deal against your own buy box, see how each side will read it, and test an offer with your own view of the future before you send it.</p>
+  </div>
+  <div class="btns">
+    <span class="modebar" id="modebar"></span>
+    <button id="jBtn" type="button">Journal</button>
+    <label class="note" style="display:flex!important;flex-direction:row;align-items:center;gap:6px;margin:0"><span style="white-space:nowrap">Buy box</span><select id="bbSel" aria-label="Buy box" style="font:inherit;font-size:13px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:340px">
+      <option value="mine">My buy box</option><option value="dion">Sample: Dion (class case)</option><option value="marjorie">Marjorie Keane (search simulation)</option></select></label>
+    <label class="note" style="display:flex!important;flex-direction:row;align-items:center;gap:6px;margin:0">Deal<select id="dealSel" aria-label="Deal" style="font:inherit;font-size:13px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:340px">
+      <option value="">Choose a deal…</option>
+      <optgroup label="Samples"><option value="setpoint">Sample: energy engineering firm (first look)</option><option value="dionOffer">Dion Distributors (offer test)</option></optgroup>
+      <optgroup label="Search simulation (GSBA listings)" id="gsGroup"></optgroup></select></label>
+  </div>
+</header>
+<div class="trialbar" role="note"><strong>Trial prototype</strong><span>Not financial, lending or investment advice.</span>
+<span>Your deals stay in this browser only: nothing is uploaded or sent anywhere.</span>
+<button type="button" class="fbOpen">Send feedback</button></div>
+<section class="panel" id="fbBox" hidden style="margin-bottom:18px">
+  <div class="eyebrow">Feedback</div>
+  <h2>Tell me what worked and what didn't</h2>
+  <p class="note" style="font-size:13px">Write your answers below, then copy them into an email to <strong>yhuang7@babson.edu</strong> (or a message, if we're already in touch). If you're happy to share it, export your journal from the Journal page and attach it.</p>
+  <label>Your feedback<textarea id="fbTxt" rows="9">1. Which deals did you run?
+
+2. What was useful?
+
+3. What confused you?
+
+4. What would you pay for, and who should pay?
+</textarea></label>
+  <div class="btns"><button type="button" class="primary" id="fbCopy">Copy feedback</button><button type="button" id="fbMail">Copy email address</button><a id="fbLink" href="mailto:yhuang7@babson.edu?subject=DealLens%20trial%20feedback&body=1.%20Which%20deals%20did%20you%20run%3F%0A2.%20What%20was%20useful%3F%0A3.%20What%20confused%20you%3F%0A4.%20What%20would%20you%20pay%20for%3F%0A%0A(Attach%20your%20exported%20journal%20if%20you%20are%20happy%20to%20share%20it.)" target="_blank" rel="noopener">Open in my email app</a><button type="button" id="fbClose">Close</button><span class="note" id="fbMsg"></span></div>
+</section>
+
+<section class="panel start" id="start">
+  <div class="eyebrow">Before we start</div>
+  <h2>Do you already have a buy box?</h2>
+  <p class="note" style="font-size:13px">A buy box is your own set of criteria: how much equity you can put in, how you will finance, and which industries, regions and sizes fit you. DealLens checks every deal against yours first, and the market second.</p>
+  <div class="btns">
+    <button class="primary" type="button" id="goYes">Yes, check deals against it</button>
+    <button type="button" id="goNo">Not yet, show me a first look at a deal</button>
+    <button type="button" id="goOffer">I have an offer to test</button>
+    <button type="button" id="goJ">Open my journal</button>
+  </div>
+  <details class="howto" style="margin-top:14px"><summary><strong>How to use it (2 minutes)</strong></summary>
+  <ol>
+    <li><strong>Set your buy box</strong>: equity you can put in, financing (SBA 7(a) or a conventional bank), sectors, regions. Pick "Sample searcher" in the Buy box menu to see a filled-in example.</li>
+    <li><strong>Write your thesis</strong> in the buy box: one or two sentences on why a business does better under you. On each deal, set "Thesis fit" and a one-line reason; it shows in the checks and the journal.</li>
+    <li><strong>Save typing</strong>: in Step 2, paste the summary and financial table from a teaser or memorandum and the page fills the name, revenue, earnings and asking price. It is read in your browser only. Check each highlighted field.</li>
+    <li><strong>Enter a deal</strong> from a teaser or CIM: revenue, earnings (EBITDA or SDE), asking price, employees, top customer.</li>
+    <li><strong>Read the verdict</strong>: what passes, what to check, and the most you can pay. "One deal, four views" shows how a lender, an investor, you and the seller will each read it.</li>
+    <li><strong>Got a CIM?</strong> List the seller's add-backs and mark each one: accept, accept part, need evidence or reject. The tool reruns everything on your earnings and gives you a question to ask the owner for each one.</li>
+    <li><strong>Test an offer</strong> before an IOI or LOI: price, seller note, earnout, and your walk-away price.</li>
+    <li><strong>Deal brief</strong>: the "Export deal brief (PDF)" button turns the screen into a clean two-page report you can download and send to an investor, lender or partner.</li>
+    <li><strong>Save to journal</strong> after each deal. When you send feedback, export the journal and attach it if you are comfortable doing so.</li>
+    <li><strong>Simulation listings</strong>: pick a GS listing in the Deal menu; the investor box loads with it. "Compare listings on what a teaser can show" ranks all sixteen.</li>
+  </ol>
+  <p class="note">Money is in millions. The model is simplified: no working-capital adjustment and no lender-specific rules. Use it to decide where to spend your time, not as a valuation.</p>
+  </details>
+  <p class="note">No buy box yet? Run one deal, and DealLens turns what it learns into your first buy box. Writing an LOI? Test the offer through all four sides and find your walk-away price.</p>
+</section>
+
+<div id="briefWrap" hidden><div id="briefBar"><button type="button" class="briefBack" style="font-weight:600;background:#006644;border-color:#006644;color:#fff;padding:9px 16px;font-size:14px">← Back to deal screen</button><strong>Deal brief</strong><label>Prepared by <input type="text" id="briefBy" placeholder="Your name"></label><span class="sp"></span><span id="briefMsg"></span><button type="button" class="primary" id="briefPdf">Download PDF</button><button type="button" id="briefSave">Save as web page</button></div><div id="briefDoc"></div><div id="briefBar2" style="max-width:820px;margin:14px auto 0;display:flex;gap:8px;justify-content:center"><button type="button" class="briefBack" style="font:600 14px system-ui,sans-serif;padding:10px 18px;border:1px solid #006644;border-radius:6px;background:#006644;color:#fff;cursor:pointer">← Back to deal screen</button></div></div>
+<div class="grid" id="main" hidden>
+<form id="f" class="col" autocomplete="off"><input type="hidden" id="bb">
+  <div class="panel">
+    <div class="stepH yes-only"><b>1</b>Step 1 of 2 · start here</div>
+    <h2><span class="yes-only">Your buy box</span><span class="no-only">About you</span></h2>
+    <p class="note"><span class="yes-only">What you can afford and what you want to own.</span><span class="no-only">Two things the screen needs to know.</span> All money in $M.</p>
+    <fieldset>
+      <div class="sec">
+        <div class="row2">
+          <label>Your own cash for equity ($M)<input type="number" id="eqAvail" step="0.1" min="0"></label>
+          <label>Investor equity available ($M, blank = none)<input type="number" id="invEq" step="0.1" min="0"></label>
+          <label class="yes-only">Entry multiple you plan for (x EBITDA)<input type="number" id="bbMult" step="0.1" min="1"></label>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Financing rule pack">
+          <label><input type="radio" name="pack" id="packSba" value="sba">US SBA 7(a)</label>
+          <label><input type="radio" name="pack" id="packConv" value="conv">Conventional bank</label>
+        </div>
+      </div>
+      <details class="sec" id="finD">
+        <summary>Financing assumptions</summary>
+        <div class="row3">
+          <label>Senior rate<input type="number" id="rate" step="0.25"></label>
+          <label>Term (yrs)<input type="number" id="term" step="1" min="1"></label>
+          <label>Min DSCR (x)<input type="number" id="minDscr" step="0.05"></label>
+        </div>
+        <div class="row3">
+          <label>Min equity %<input type="number" id="eqMin" step="1"></label>
+          <label id="capLbl">Loan cap ($M)<input type="number" id="cap" step="0.1"></label>
+          <label>Seller note %<input type="number" id="snPct" step="1"></label>
+        </div>
+        <div class="row3">
+          <label>Note rate %<input type="number" id="snRate" step="0.25"></label>
+          <label>Note term (yrs)<input type="number" id="snTerm" step="1" min="1"></label>
+          <label>Capex % EBITDA<input type="number" id="capex" step="1"></label>
+          <label>Your living needs, deducted by the lender ($M)<input type="number" id="living" step="0.01" min="0"></label>
+        </div>
+        <p class="note" id="packNote"></p>
+      </details>
+      <div class="sec yes-only">
+        <div class="eyebrow">Sectors and regions</div>
+        <div class="chips" id="indChips"></div>
+        <div class="chips" id="regChips"></div>
+        <div class="row3">
+          <label>Min employees<input type="number" id="minEmp" step="1"></label>
+          <label>Max top-customer %<input type="number" id="maxConc" step="1"></label>
+          <label>Margin ceiling %<input type="number" id="marginCeil" step="1"></label>
+        </div>
+        <label>Growth that triggers an earnings-quality review (% / yr)<input type="number" id="growthFlag" step="5"></label>
+      </div>
+      <div class="sec yes-only" id="thSec">
+        <div class="eyebrow">Your thesis</div>
+        <label>Why would a business do better under you? (one or two sentences)<textarea id="thesis" rows="3" placeholder="Example: recurring B2B services where the owner never built a sales process; I keep the customers and add the first one."></textarea></label>
+        <p class="note">A buy box says what you can buy. A thesis says why you. No button needed: it saves as you type and is checked on every deal. <span id="thSaved" style="color:var(--pass)"></span></p>
+      </div>
+      <details class="sec" id="retD" open>
+        <summary>Return assumptions</summary>
+        <div class="row3">
+          <label>Hold (yrs)<input type="number" id="hold" step="1" min="1"></label>
+          <label>Your growth case %<input type="number" id="growth" step="1"></label>
+          <label>Your exit multiple (x)<input type="number" id="exitMult" step="0.1"></label>
+        </div>
+        <div class="row3">
+          <label>Searcher's stake %<input type="number" id="stake" step="1"></label>
+          <label>Investor target IRR %<input type="number" id="tgtIrr" step="1"></label>
+          <label>Tax rate %<input type="number" id="tax" step="1"></label>
+        </div>
+        <p class="note">The base case always uses no growth and the same price multiple at exit. Searcher's stake is the share earned through work; investors fund the equity you don't.</p>
+      </details>
+    </fieldset>
+  </div>
+
+  <div class="panel">
+    <div class="stepH yes-only"><b>2</b>Step 2 of 2 · enter the deal</div><div class="eyebrow no-only">The deal</div>
+    <h2>Deal to screen</h2>
+    <details id="impBox"><summary>Save typing: fill the key figures from pasted text</summary>
+      <p class="note">Copy the summary and the financial table from a teaser or memorandum and paste them here. It fills the deal name, revenue, earnings and asking price, and you type the rest. The page reads the text in your browser only: nothing is uploaded or sent anywhere.</p>
+      <textarea class="ta" id="impTxt" rows="5" placeholder="Paste text here, for example: Revenue 12,450 12,850 13,200 · Adjusted EBITDA 1,550 1,310 1,420 · Asking price $7,100,000"></textarea>
+      <p class="note">If the first line is the business name or a listing number, it becomes the deal name. You can change it in "Deal name" below at any time.</p>
+      <div class="btns"><button type="button" id="impGo">Fill the form from this text</button><button type="button" id="impClr">Start a new deal (clear the form)</button><span class="note" id="impMsg"></span></div>
+      <div id="aiSlot"></div>
+    </details>
+    <fieldset>
+      <div class="sec">
+        <label>Deal name<input type="text" id="dName"></label>
+        <div class="row2">
+          <label>Industry<select id="dInd"></select></label>
+          <label>Region<select id="dReg"></select></label>
+        </div>
+        <div class="row3">
+          <label>Revenue 2 yrs ago<input type="number" id="r0" step="0.1"></label>
+          <label>Revenue last yr<input type="number" id="r1" step="0.1"></label>
+          <label>Revenue latest<input type="number" id="r2" step="0.1"></label>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="What the earnings figure is">
+          <label><input type="radio" name="basis" id="bEbitda" value="ebitda">EBITDA (after a CEO salary)</label>
+          <label><input type="radio" name="basis" id="bSde" value="sde">SDE (includes owner pay)</label>
+        </div>
+        <div class="row2">
+          <label>Earnings latest ($M)<input type="number" id="e1" step="0.05"></label>
+          <label>Earnings prior year ($M, blank = estimate)<input type="number" id="e0" step="0.05"></label>
+        </div>
+        <div class="row3">
+          <label>Asking price ($M, blank = use multiple)<input type="number" id="ask" step="0.1"></label>
+          <label>Your offer ($M, blank = test the asking price)<input type="number" id="offer" step="0.1"></label>
+          <label>Liabilities you take on ($M: pension, deposits, debt)<input type="number" id="liab" step="0.1" min="0"></label>
+          <label>Expected multiple (x)<input type="number" id="dMult" step="0.1"></label>
+          <label>Market CEO salary ($M)<input type="number" id="salary" step="0.01"></label>
+        </div>
+        <div class="row2">
+          <label>Employees<input type="number" id="emp" step="1"></label>
+          <label>Top customer % (blank = unknown)<input type="number" id="conc" step="1"></label>
+        </div>
+        <div class="row2 yes-only">
+          <label>Thesis fit for this deal<select id="thFit"><option value="">Not judged yet</option><option value="strong">Strong</option><option value="partial">Partial</option><option value="weak">Weak</option></select></label>
+          </div>
+        <label class="yes-only">Why this fit<textarea class="ta" id="thNote" rows="2"></textarea></label>
+      </div>
+      <div class="sec" id="abSec"><input type="hidden" id="abJson">
+        <p class="note" id="autoNote" style="color:var(--pass)">Your inputs are saved in this browser as you type, and stay after a refresh. Picking another deal replaces them, so save to the journal first.</p>
+        <div class="eyebrow">Add-backs from the CIM</div>
+        <p class="note">Enter the seller's adjusted earnings above, then list the add-backs inside that figure. Until you accept an add-back it is left out of your earnings, and every check runs on your figure.</p>
+        <div id="abRows"></div>
+        <div class="btns"><button type="button" id="abAdd">Add an add-back</button></div>
+        <label style="margin-top:8px">Seller's tax on the sale, rough % (blank = 20)<input type="number" id="sTax" step="1" min="0" max="60"></label>
+      </div>
+      <div class="sec">
+        <div class="eyebrow">What the listing tells you</div>
+        <label class="check"><input type="checkbox" id="qBid">Open-bid, competitive process</label>
+        <label class="check"><input type="checkbox" id="qStrat">Seller says the ideal buyer is a strategic</label>
+        <label class="check"><input type="checkbox" id="qLic">Licensed profession (ownership rules may apply)</label>
+        <label class="check"><input type="checkbox" id="qReg">Demand driven by regulation or public budgets</label>
+        <label class="check"><input type="checkbox" id="qSba">Listed as SBA-eligible</label>
+      </div>
+      <div class="sec" id="partSec" hidden><select id="aSec"><option value=""></option></select><select id="aDiff"><option value=""></option></select></div>
+      <div class="sec" id="simSec" hidden>
+        <div class="eyebrow">Search simulation: what you have learned</div>
+        <label>Numbers come from<select id="src"><option value="teaser">Teaser (listing)</option><option value="cim">CIM (memorandum)</option><option value="verified">Verified (owner call, documents)</option></select></label>
+        <p class="note">Type the CIM figures over the teaser numbers above, switch this to CIM, and save again: the journal keeps both versions.</p>
+        <label>Test 4. Ownable without a trade license yourself?<select id="t4"><option value="">Open: not known yet</option><option value="yes">Yes</option><option value="plan">Yes, a licensed manager stays</option><option value="no">No</option></select></label>
+        <label class="tn">Evidence or what is still open<textarea class="ta" id="t4n" rows="2"></textarea></label>
+        <label class="tn">Who told you?<select id="t4s"><option value="">Source: not set</option><option value="cim">Memorandum</option><option value="broker">Broker</option><option value="owner">Owner</option><option value="lender">Lender</option><option value="own">My own estimate</option></select></label>
+        <label>Test 5. Sturdy: not hanging on one customer or one person?<select id="t5"><option value="">Open: not known yet</option><option value="yes">Yes</option><option value="plan">There is a plan for it</option><option value="no">No</option></select></label>
+        <label class="tn">Evidence or what is still open<textarea class="ta" id="t5n" rows="2"></textarea></label>
+        <label class="tn">Who told you?<select id="t5s"><option value="">Source: not set</option><option value="cim">Memorandum</option><option value="broker">Broker</option><option value="owner">Owner</option><option value="lender">Lender</option><option value="own">My own estimate</option></select></label>
+        <label>Test 6. A real seller: reason to sell, selling control, reasonable on price?<select id="t6"><option value="">Open: not known yet</option><option value="yes">Yes</option><option value="plan">Mostly, one point open</option><option value="no">No</option></select></label>
+        <label class="tn">Evidence or what is still open<textarea class="ta" id="t6n" rows="2"></textarea></label>
+        <label class="tn">Who told you?<select id="t6s"><option value="">Source: not set</option><option value="cim">Memorandum</option><option value="broker">Broker</option><option value="owner">Owner</option><option value="lender">Lender</option><option value="own">My own estimate</option></select></label>
+        <label>What people told you that is not in the memorandum (who, when, what)<textarea id="callNotes" rows="3" placeholder="Example: Broker, by phone, Mon 23 Nov: the owner wants to stay six months; two other buyers have the memorandum."></textarea></label>
+      </div>
+    </fieldset>
+  </div>
+</form>
+
+<div class="col">
+  <section class="panel verdict" id="verdict" aria-live="polite"></section>
+  <section class="panel" id="mkBox" hidden></section>
+  <section class="panel" id="cmpBox" hidden></section>
+  <section class="panel needsE">
+    <div class="eyebrow">One deal, four views</div>
+    <h2>How each side will read these numbers</h2>
+    <p class="note">The same deal, read the way a lender, an investor, you and the seller will read it. Base case: no growth, and the same price multiple at exit.</p>
+    <div class="lenses four" id="lenses"></div>
+  </section>
+  <section class="panel" id="abQ" hidden></section>
+  <section class="panel save no-only needsE" id="saveBox"></section>
+  <section class="panel yes-only needsE">
+    <div class="eyebrow">Your buy box</div>
+    <h2>EBITDA range you can buy</h2>
+    <p class="note" id="bbNote"></p>
+    <div class="tscroll"><svg id="bar" viewBox="0 0 640 86" width="100%" role="img" aria-label="Buy box EBITDA range with the deal marked"></svg></div>
+    <div class="kpis" id="bbKpis"></div>
+  </section>
+  <section class="panel needsE">
+    <div class="eyebrow">Flags</div>
+    <h2>What to check, and why it matters</h2>
+    <div class="tscroll"><table id="checks"><thead><tr><th>Check</th><th>Result</th><th>Why it matters</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel needsE">
+    <div class="eyebrow">Stress test</div>
+    <h2>Coverage if you pay more or earnings fall</h2>
+    <p class="note">Lender coverage on the latest earnings after each cut, and the equity you would need, at each price multiple.</p>
+    <div class="tscroll"><table class="sens" id="sens"></table></div>
+  </section>
+  <p class="src">Sample buy box: built from the Dion Distributors class simulation ($1.5M equity cap, conventional bank debt at 10% over 10 years with a 1.5x minimum DSCR, a 22% seller note, Northeast distribution). Earnings are the seller's adjusted EBITDA less a $200K CEO salary ($1.09M latest, $0.99M prior year); top customer entered as 16%, an upper bound (the top 20 customers total about 16% of sales). Sample deal: an illustrative $2.2M EBITDA energy engineering firm in the Northeast (no asking price; the $13.2M price is 6x as an assumption). Prior-year earnings are estimated at the latest margin when not given. Returns count debt paid down plus cash left after debt service and an assumed tax rate; the base case uses no growth and the same exit multiple. SBA pack follows SOP 50 10 8.1 (1.25x DSCR on the last fiscal year or two-year average, 10% minimum equity, $5M 7(a) cap). Working capital and lender-specific adjustments are not modeled. Analysis support only, not lending or investment advice.</p>
+</div>
+</div>
+</div>
+
+<div class="grid" id="offerMain" hidden>
+<form id="of" class="col" autocomplete="off">
+  <div class="panel">
+    <div class="stepH"><b>1</b>Step 1 of 2</div>
+    <h2>The business</h2>
+    <p class="note">Last full year, as the seller adjusted it. All money in $M.</p>
+    <fieldset>
+      <div class="sec">
+        <label>Deal name<input type="text" id="oName"></label>
+        <div class="row3">
+          <label>Revenue<input type="number" id="oRev" step="0.1"></label>
+          <label>Gross margin %<input type="number" id="oGm" step="0.1"></label>
+          <label>Selling % of revenue<input type="number" id="oSell" step="0.1"></label>
+        </div>
+        <div class="row3">
+          <label>G&amp;A excl. D&amp;A<input type="number" id="oGa" step="0.01"></label>
+          <label>Other income<input type="number" id="oOth" step="0.01"></label>
+          <label>Market CEO salary<input type="number" id="oCeo" step="0.01"></label>
+        </div>
+        <div class="row2">
+          <label>Seller's adjusted EBITDA (no CEO cost)<input type="number" id="oSellerE" step="0.01"></label>
+          <label>Seller's projection, next year<input type="number" id="oProj" step="0.01"></label>
+        </div>
+        <div class="row2">
+          <label>Revenue 2 yrs earlier (for history)<input type="number" id="oRev0" step="0.1"></label>
+          <label>Gross margin % 2 yrs earlier<input type="number" id="oGm0" step="0.1"></label>
+        </div>
+        <p class="note" id="oNorm"></p>
+      </div>
+      <details class="sec" id="oOps">
+        <summary>Tax and salary assumptions</summary>
+        <div class="row3">
+          <label>CEO raise %<input type="number" id="oCeoG" step="0.5"></label>
+          <label>Tax rate %<input type="number" id="oTax" step="1"></label>
+          <label>Step-up amort. (yrs)<input type="number" id="oStep" step="1"></label>
+        </div>
+      </details>
+    </fieldset>
+  </div>
+
+  <div class="panel">
+    <div class="stepH"><b>2</b>Step 2 of 2</div>
+    <h2>Your offer</h2>
+    <p class="note">The seller note fills whatever the bank and equity don't.</p>
+    <fieldset>
+      <div class="sec">
+        <div class="row2">
+          <label>Price at closing<input type="number" id="oPrice" step="0.05"></label>
+          <label>Earnout, maximum<input type="number" id="oEoMax" step="0.1"></label>
+        </div>
+        <div class="row3">
+          <label>Senior loan<input type="number" id="oSr" step="0.05"></label>
+          <label>Equity (cap)<input type="number" id="oEq" step="0.05"></label>
+          <label>Seller note (plug)<input type="text" id="oNote" readonly></label>
+        </div>
+        <div class="row2">
+          <label>Transaction fees<input type="number" id="oFees" step="0.01"></label>
+          <label>Cash left in the business<input type="number" id="oCash" step="0.01"></label>
+        </div>
+      </div>
+      <details class="sec" id="oTerms">
+        <summary>Debt and earnout terms</summary>
+        <div class="row3">
+          <label>Senior rate %<input type="number" id="oR" step="0.25"></label>
+          <label>Amortization (yrs)<input type="number" id="oAm" step="1"></label>
+          <label>Min DSCR (x)<input type="number" id="oDscr" step="0.05"></label>
+        </div>
+        <div class="row3">
+          <label>Note rate %<input type="number" id="oNr" step="0.25"></label>
+          <label>Interest-only yrs<input type="number" id="oNio" step="1"></label>
+          <label>Then amortize (yrs)<input type="number" id="oNam" step="1"></label>
+        </div>
+        <div class="row2">
+          <label>Earnout starts at yr-1 EBITDA<input type="number" id="oEoLo" step="0.05"></label>
+          <label>Paid in full at yr-1 EBITDA<input type="number" id="oEoHi" step="0.05"></label>
+        </div>
+        <label class="check inline"><input type="checkbox" id="oEoLin">Scale the earnout between the two (unchecked = all or nothing at the full mark)</label>
+      </details>
+      <details class="sec" id="oRet">
+        <summary>Investor terms</summary>
+        <div class="row3">
+          <label>Investor target IRR %<input type="number" id="oTgt" step="1"></label>
+          <label>Searcher's stake %<input type="number" id="oStake" step="1"></label>
+          <label>Option pool %<input type="number" id="oPool" step="1"></label>
+        </div>
+        <label class="check inline"><input type="checkbox" id="oPref">Investors' capital back first</label>
+      </details>
+    </fieldset>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">Step 3 · optional</div>
+    <h2>Your view of the future</h2>
+    <p class="note">A forecast is a belief, not a fact. It moves the investor's and your own view; the lender still judges last year's earnings.</p>
+    <div class="fcsum" id="oFcSum"></div>
+    <fieldset>
+      <details class="sec" id="oFc">
+        <summary>Change your forecast</summary>
+        <div class="row2">
+          <label>Sales growth % / yr<input type="number" id="oG" step="0.5"><span class="hint" id="hG"></span></label>
+          <label>Gross margin gain (pts / yr, 3 yrs)<input type="number" id="oM" step="0.05"><span class="hint" id="hM"></span></label>
+        </div>
+        <div class="row3">
+          <label>G&amp;A growth %<input type="number" id="oGaG" step="0.5"><span class="hint">Mostly fixed costs</span></label>
+          <label>Capex / yr<input type="number" id="oCapex" step="0.005"></label>
+          <label>Working capital % rev.<input type="number" id="oNwc" step="0.1"></label>
+        </div>
+        <div class="row3">
+          <label>Hold (yrs)<input type="number" id="oHold" step="1"></label>
+          <label>Exit multiple (x)<input type="number" id="oExit" step="0.1"><span class="hint" id="hX"></span></label>
+          <label>Synergies ($M / yr, from yr 2)<input type="number" id="oSyn" step="0.05"><span class="hint">Only what you control; left out of downside and stress</span></label>
+        </div>
+        <p class="note">Downside is fixed at 1.5% growth with no margin gain; stress at flat sales. Upside adds 2 points of growth and 0.1 point of margin to your case.</p>
+      </details>
+    </fieldset>
+  </div>
+</form>
+
+<div class="col">
+  <section class="panel verdict" id="oVerdict" aria-live="polite"></section>
+  <section class="panel">
+    <div class="eyebrow">One offer, four views</div>
+    <h2>How each side will read this offer</h2>
+    <p class="note">Lender, investor and you, in your case; the seller, on what he takes home. Cash flow for debt is EBITDA after capex and taxes, as a bank counts it.</p>
+    <div class="lenses four" id="oLenses"></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Walk-away price</div>
+    <h2>Where each side stops saying yes</h2>
+    <p class="note" id="oLadderNote"></p>
+    <div class="tscroll"><table class="ladder" id="oLadder"></table></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">What must be true</div>
+    <h2>The future a price needs</h2>
+    <p class="note">Type any price, yours or a rival's. DealLens works backwards to the growth, or the margin gain, that investors need to reach their target at that price.</p>
+    <div class="testrow"><label>Price to test ($M at closing)<input type="number" id="oTest" step="0.05"></label><span class="note" id="oHist"></span></div>
+    <div class="tscroll"><table class="sens" id="oMust"></table></div>
+    <p class="note" id="oMustNote"></p>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Why prices differ</div>
+    <h2>Same multiple, different beliefs</h2>
+    <p class="note" id="oBridgeNote"></p>
+    <div class="bridge" id="oBridge"></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">If you're outbid</div>
+    <h2>Moves, cheapest first</h2>
+    <div id="oMoves"></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Stress test</div>
+    <h2>The same offer in four futures</h2>
+    <div class="tscroll"><table class="sens" id="oScen"></table></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Price ladder</div>
+    <h2>Raising the price through the seller note</h2>
+    <p class="note">Bank loan and equity held where you set them; each extra dollar of price becomes seller note.</p>
+    <div class="tscroll"><table class="sens" id="oPrices"></table></div>
+  </section>
+  <p class="src">Sample offer: Dion Distributors, a class acquisition simulation (Maine paper and janitorial distributor; FY21 revenue $17.6M, seller-adjusted EBITDA $1.29M with no CEO cost). Constraints from the case: $1.5M equity cap, no rollover, senior debt at 10% over 10 years with a 1.5x minimum DSCR, no SBA. Cash for debt service = EBITDA − capex − taxes (taxes after interest and a step-up from an asset purchase). Seller note interest-only, then amortizing; earnout paid half in years 2 and 3 from cash after debt service. Equity at exit = EBITDA × exit multiple − debt + cash. "What must be true" holds your bank loan and equity fixed and lets the seller note absorb the price. Analysis support only, not lending or investment advice.</p>
+</div>
+</div>
+
+
+<div class="jwrap" id="journalMain" hidden>
+  <section class="panel verdict">
+    <div class="eyebrow">Investment journal</div>
+    <div class="vhead"><h2 class="vtitle">Every deal you screened, and why you moved on or went deeper</h2></div>
+    <div class="kpis" id="jKpis"></div>
+    <div class="chips" id="jFunnel"></div>
+    <p class="note" style="font-size:13px" id="jRead"></p>
+  </section>
+  <section class="panel" id="jCmpBox" hidden>
+    <div class="eyebrow">Search simulation</div>
+    <h2>Side by side against your investor's six tests</h2>
+    <p class="note">One row per saved simulation deal, best first. "Open" in a test column means you have not found out yet. Use the Open button on a row to load that deal back into the screen.</p>
+    <div class="tscroll"><table id="jCmp"></table></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">Record</div>
+    <h2>Numbers and decisions, not contacts</h2>
+    <p class="note">Each save keeps the price, the earnings, what each side said and your stage. Saving the same deal again adds a version. Change a stage or a note here; "Open" reloads the numbers.</p>
+    <div class="tscroll"><table id="jTable"></table></div>
+    <div class="btns" style="margin-top:10px"><button type="button" id="jReset">Reset to sample journal</button><button type="button" id="jExp">Export journal (file)</button><button type="button" id="jCopy">Copy journal as text</button><button type="button" class="fbOpen">Send feedback</button><span class="note" id="jMsg"></span></div>
+  </section>
+  <p class="src">Sample journal: two illustrative deals and the Dion Distributors class simulation. "You can pay" is the most your buy box could pay for that deal; for an offer test it is the walk-away price. The journal is stored in this browser only in the prototype. Analysis support only, not lending or investment advice.</p>
+</div>
+
+<script src="../vendor/html2canvas.min.js"></script>
+<script src="../vendor/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
