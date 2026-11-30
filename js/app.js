@@ -505,7 +505,7 @@ $("f").addEventListener("submit",e=>e.preventDefault());
 
 const SAMPLEBB={eqAvail:1.5,bbMult:5,pack:"conv",rate:10,term:10,minDscr:1.5,eqMin:25,cap:3,snPct:22,snRate:6,snTerm:7,capex:7,
  inds:["Distribution","Industrial services","Business services"],regs:["Northeast"],minEmp:10,maxConc:20,marginCeil:15,growthFlag:15,hold:5,growth:3,exitMult:5,stake:25,tgtIrr:25,tax:30,
- thesis:"Recurring B2B services and distribution where the owner never built a sales process: keep the loyal customers, add the first one.",dName:"Sample searcher",dInd:"Distribution",dReg:"Northeast",r0:15.172,r1:16.397,r2:17.603,basis:"ebitda",e1:1.094,e0:0.991,ask:5.5,dMult:5,salary:0.2,emp:49,conc:16,
+ thesis:"Recurring B2B services and distribution where the owner never built a sales process: keep the loyal customers, add the first one.",
  qBid:true,qStrat:false,qLic:false,qReg:false,qSba:false};
 
 const PARTBB={eqAvail:1.0,bbMult:5,pack:"sba",rate:10.5,term:10,minDscr:1.25,eqMin:10,cap:5,snPct:10,snRate:6,snTerm:10,capex:5,

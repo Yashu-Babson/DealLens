@@ -4,6 +4,15 @@ Pre-LOI deal screening for searchers. One deal, four lenses: lender, investor, b
 
 **Try it:** https://yashu-babson.github.io/DealLens/
 
+## Two versions
+
+| Version | Link | For |
+|---|---|---|
+| Trial | https://yashu-babson.github.io/DealLens/ | Anyone screening a deal, with neutral sample deals |
+| Babson simulation edition | https://yashu-babson.github.io/DealLens/babson/ | The live search simulation in Babson's ETA course: the 16 fictional listings, the investor's tests and the lender's terms are loaded |
+
+The listings, people and companies in the simulation edition are fictional and were written for the course.
+
 ## What it does
 
 - **Your buy box first.** Each deal is tested against your own criteria, not an industry average.
@@ -34,6 +43,7 @@ This is a working prototype (version 1.2), not a finished product. The sample de
 | `index.html` | The page: the buy box, the deal form and the result panels |
 | `css/style.css` | How it looks |
 | `js/app.js` | The model and the logic: loan sizing, the four lenses, the journal, the deal brief |
+| `babson/` | The simulation edition: its own page, styles and logic |
 | `vendor/` | Two libraries used for the PDF export, [html2canvas](https://html2canvas.hertzen.com/) and [jsPDF](https://github.com/parallax/jsPDF), under their own licences |
 
 There is no build step and no server. Open `index.html` in a browser, or use the link above.
