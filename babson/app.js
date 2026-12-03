@@ -14,7 +14,7 @@ IND.forEach(i=>{$("indChips").insertAdjacentHTML("beforeend",`<label class="chip
 REG.forEach(r=>{$("regChips").insertAdjacentHTML("beforeend",`<label class="chip"><input type="checkbox" name="reg" value="${r}">${r}</label>`);$("dReg").insertAdjacentHTML("beforeend",`<option>${r}</option>`)});
 const NUMS=["eqAvail","invEq","bbMult","rate","term","minDscr","eqMin","cap","snPct","snRate","snTerm","capex","living","salary","minEmp","maxConc","marginCeil","growthFlag","hold","growth","exitMult","stake","tgtIrr","tax","r0","r1","r2","e1","e0","ask","offer","liab","dMult","emp","conc"];
 const BOOLS=["qBid","qStrat","qLic","qReg","qSba"];
-const EXTRA=["src","t4","t5","t6","callNotes","bb","aSec","aDiff","thesis","thFit","thNote","abJson","sTax","t4n","t5n","t6n","t4s","t5s","t6s"];const SRCN={cim:"the memorandum",broker:"the broker",owner:"the owner",lender:"the lender",own:"my own estimate"};const THL={strong:"Strong",partial:"Partial",weak:"Weak"};
+const EXTRA=["fy","src","t4","t5","t6","callNotes","bb","aSec","aDiff","thesis","thFit","thNote","abJson","sTax","t4n","t5n","t6n","t4s","t5s","t6s"];const SRCN={cim:"the memorandum",broker:"the broker",owner:"the owner",lender:"the lender",own:"my own estimate"};const THL={strong:"Strong",partial:"Partial",weak:"Weak"};
 const myTh=d=>store.get("bsim-thesis-v1")||d||"";
 const thMap=()=>{try{return JSON.parse(store.get("bsim-thfit-v1")||"{}")||{}}catch(e){return {}}};const SRCL={teaser:"Teaser",cim:"CIM",verified:"Verified"};
 let mode=store.get("bsim-dl-mode");
@@ -193,7 +193,7 @@ function tsPage1(B,name,dt,by,stage){
   const cc=v=>!isFinite(v)||v>=mn?"cg":v>=1?"ca":"cr";
   const hasConc=(B.conc||0)>0;
   const up=tsScen(B,g+0.02,0.0025,false),ba=tsScen(B,g,0,false),dn=hasConc?tsScen(B,g,0,true):tsScen(B,g-0.02,-0.0025,false);
-  const yrs=[];for(let y=1;y<=H;y++)yrs.push(y);
+  const yrs=[];for(let y=1;y<=H;y++)yrs.push(y);const FY=Math.round(n(s.fy)||(new Date().getFullYear()-1));
   const dsrc=SRCL[s.src||"teaser"]||"Deal inputs";
   const hist=[B.r0,B.r1,B.r2],ehist=[null,B.e0,B.e1],mg=B.r2?B.e1/B.r2:null;
   const gr=i=>hist[i]!=null&&hist[i-1]!=null&&hist[i-1]>0?hist[i]/hist[i-1]-1:null;
@@ -208,7 +208,7 @@ function tsPage1(B,name,dt,by,stage){
   const X=i=>52+i*(236/Math.max(1,H-1)),Y=v=>6+(hi-Math.min(hi,Math.max(lo,v)))/(hi-lo)*88;
   const line=(sc,col,w)=>`<polyline points="${sc.rows.map((r,i)=>X(i)+","+Y(isFinite(r.cov)?r.cov:hi).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
   const tag=(sc,col,t)=>{const r=sc.rows[sc.rows.length-1];return `<text x="${X(H-1)+6}" y="${(Y(isFinite(r.cov)?r.cov:hi)+3).toFixed(1)}" font-size="9" fill="${col}">${t}</text>`};
-  const chart=`<svg viewBox="0 0 360 112" style="width:100%;height:auto;font-family:Arial,Helvetica,sans-serif"><rect x="46" y="${Y(mn).toFixed(1)}" width="246" height="${(Y(lo)-Y(mn)).toFixed(1)}" fill="#f9e3dd"/><line x1="46" x2="292" y1="${Y(mn).toFixed(1)}" y2="${Y(mn).toFixed(1)}" stroke="#a8321c" stroke-dasharray="4 3"/>${yrs.map((y,i)=>`<text x="${X(i)}" y="109" font-size="9" text-anchor="middle" fill="#555">Yr ${y}</text>`).join("")}${[1,mn,hi>2.2?2:1.5].map(v=>`<text x="42" y="${(Y(v)+3).toFixed(1)}" font-size="8" text-anchor="end" fill="#888">${v.toFixed(2)}x</text>`).join("")}${line(up,"#6fae7a",2.2)}${line(ba,"#1d3a2a",2.4)}${line(dn,"#a8321c",2.2)}${tag(up,"#2e6b3a","Upside")}${tag(ba,"#1d3a2a","Base")}${tag(dn,"#a8321c","Downside")}</svg>`;
+  const chart=`<svg viewBox="0 0 360 112" style="width:100%;height:auto;font-family:Arial,Helvetica,sans-serif"><rect x="46" y="${Y(mn).toFixed(1)}" width="246" height="${(Y(lo)-Y(mn)).toFixed(1)}" fill="#f9e3dd"/><line x1="46" x2="292" y1="${Y(mn).toFixed(1)}" y2="${Y(mn).toFixed(1)}" stroke="#a8321c" stroke-dasharray="4 3"/>${yrs.map((y,i)=>`<text x="${X(i)}" y="109" font-size="9" text-anchor="middle" fill="#555">${FY+y}</text>`).join("")}${[1,mn,hi>2.2?2:1.5].map(v=>`<text x="42" y="${(Y(v)+3).toFixed(1)}" font-size="8" text-anchor="end" fill="#888">${v.toFixed(2)}x</text>`).join("")}${line(up,"#6fae7a",2.2)}${line(ba,"#1d3a2a",2.4)}${line(dn,"#a8321c",2.2)}${tag(up,"#2e6b3a","Upside")}${tag(ba,"#1d3a2a","Base")}${tag(dn,"#a8321c","Downside")}</svg>`;
   const nP=B.C.filter(c=>c.status==="pass").length,nO=B.C.filter(c=>c.status==="review").length,nF=B.C.filter(c=>c.status==="fail").length;
   const open=B.C.filter(c=>c.status!=="pass").slice(0,4);
   const priceT=B.offer!=null?"My offer":B.ask!=null?"Asking":"Assumed price";
@@ -219,7 +219,7 @@ function tsPage1(B,name,dt,by,stage){
   <div class="tssub">${esc(s.dInd||"")}${s.dReg?" · "+esc(s.dReg):""}${n(s.emp)?" · "+n(s.emp)+" employees":""}${B.ask!=null?" · <b>Asking "+money(B.ask)+"</b>":""}${B.offer!=null?" · <b>My offer "+money(B.offer)+"</b>":""}</div>
   <div class="tl">${lens}</div>
   <h2>Key statistics ($000) <span>· shaded orange = modelled by DealLens · grey = not provided yet</span></h2>
-  <table><thead><tr><th>Year</th><th>2 yrs ago</th><th>Last year</th><th>Latest</th><th class="t">TTM</th>${yrs.map(y=>`<th class="m">Yr ${y}</th>`).join("")}<th class="l">Source</th></tr></thead><tbody>
+  <table><thead><tr><th>Fiscal year</th><th>${FY-2}A</th><th>${FY-1}A</th><th>${FY}A</th><th class="t">TTM</th>${yrs.map(y=>`<th class="m">${FY+y}E</th>`).join("")}<th class="l">Source</th></tr></thead><tbody>
   <tr><td>Revenue</td>${hist.map(v=>`<td>${k(v)}</td>`).join("")}<td class="t">request</td>${M5(ba.rows.map(r=>k(r.rev)))}<td class="l src">${dsrc} · A</td></tr>
   <tr><td>&nbsp;&nbsp;Growth</td><td>–</td><td>${pc(gr(1))}</td><td>${pc(gr(2))}</td><td class="t"></td>${M5(yrs.map(()=>pc(g)))}<td class="l src">C · A</td></tr>
   <tr><td>Seller's adjusted earnings</td><td></td><td></td><td>${k(B.eS)}</td><td class="t"></td>${M5(yrs.map(()=>""))}<td class="l src">${dsrc}</td></tr>
@@ -234,7 +234,7 @@ function tsPage1(B,name,dt,by,stage){
   <tr class="up"><td>Cash after debt service · upside</td>${blank}${M5(up.rows.map(r=>k(r.after)))}<td class="l src">A</td></tr>
   <tr class="dn"><td>Cash after debt service · downside</td>${blank}${M5(dn.rows.map(r=>k(r.after)))}<td class="l src">A</td></tr>
   </tbody></table>
-  <p class="nt"><b>Scenarios (defaults):</b> <b>Upside</b> growth +2 pts on my case, margin +0.25 pt a year. <b>Base</b> my growth case (${(g*100).toFixed(1)}% a year), margin held. <b>Downside</b> ${downTxt}. Coverage: green ≥${mn.toFixed(2)}x, amber 1.0–${mn.toFixed(2)}x, red &lt;1.0x. Source: ${dsrc} = deal inputs, C = calculation, A = assumption (page 2). TTM is not in the deal inputs: request it, since the quality-of-earnings review will start from it.</p>
+  <p class="nt"><b>Scenarios (defaults):</b> <b>Upside</b> growth +2 pts on my case, margin +0.25 pt a year. <b>Base</b> my growth case (${(g*100).toFixed(1)}% a year), margin held. <b>Downside</b> ${downTxt}. Coverage: green ≥${mn.toFixed(2)}x, amber 1.0–${mn.toFixed(2)}x, red &lt;1.0x. Source: ${dsrc} = deal inputs, C = calculation, A = assumption (page 2). Years count from the latest fiscal year in the deal inputs (${FY}${n(s.fy)?"":", assumed"}). TTM is not in the deal inputs: request it, since the quality-of-earnings review will start from it.</p>
   <div class="g2"><div>
    <h2>Sources and uses at ${money(B.price)}</h2>
    <table><thead><tr><th class="l">Uses</th><th>$000</th><th class="l">Sources</th><th>$000</th><th>%</th></tr></thead><tbody>
@@ -248,7 +248,7 @@ function tsPage1(B,name,dt,by,stage){
    <tr><td>My earnings ${money(B.e1)}</td><td>${B.ask!=null&&B.e1?x1(B.ask/B.e1):""}</td><td>${B.e1?x1(B.price/B.e1):""}</td></tr>
    <tr><td>Financing ceiling</td><td colspan="2" style="text-align:center">${money(B.maxP)}</td></tr>
    <tr><td>Industry benchmark</td><td colspan="2" style="text-align:center;color:#888">not yet connected</td></tr></tbody></table>
-   <h2>Exit at year ${H} <span>· exit multiple ${x1(B.xm)}</span></h2>
+   <h2>Exit at year ${H} (${FY+H}) <span>· exit multiple ${x1(B.xm)}</span></h2>
    <table><thead><tr><th class="l"></th><th class="m">Upside</th><th class="m">Base</th><th class="m">Downside</th></tr></thead><tbody>
    <tr><td>Enterprise value</td><td class="m">${k(up.ev)}</td><td class="m">${k(ba.ev)}</td><td class="m">${k(dn.ev)}</td></tr>
    <tr><td>Less debt left</td><td class="m">${k(-up.debt)}</td><td class="m">${k(-ba.debt)}</td><td class="m">${k(-dn.debt)}</td></tr>
@@ -317,7 +317,7 @@ $("briefSave").addEventListener("click",async()=>{const f=briefFile();$("briefMs
 
 // ---- fill the deal form from text (pasted, or extracted from a file)
 const IMPL={dName:"deal name",dInd:"industry",dReg:"region",r0:"revenue two years ago",r1:"revenue last year",r2:"latest revenue",e1:"latest earnings",e0:"prior-year earnings",ask:"asking price",emp:"employees",conc:"top customer %",liab:"liabilities taken on",basis:"earnings basis",ab:"add-backs"};
-function impClear(){["r0","r1","r2","e1","e0","ask","offer","liab","emp","conc","thFit","thNote","t4","t5","t6","t4n","t5n","t6n","t4s","t5s","t6s","callNotes"].forEach(k=>{const el=$(k);if(el){el.value="";el.classList.remove("fromFile")}});$("abJson").value="";abDraw();$("src").value="teaser";["qBid","qStrat","qLic","qReg","qSba"].forEach(k=>$(k).checked=false)}
+function impClear(){["fy","r0","r1","r2","e1","e0","ask","offer","liab","emp","conc","thFit","thNote","t4","t5","t6","t4n","t5n","t6n","t4s","t5s","t6s","callNotes"].forEach(k=>{const el=$(k);if(el){el.value="";el.classList.remove("fromFile")}});$("abJson").value="";abDraw();$("src").value="teaser";["qBid","qStrat","qLic","qReg","qSba"].forEach(k=>$(k).checked=false)}
 function impApply(d,src){const got=[];
   const cur=$("dName").value.trim(),isNew=!!d.dName&&d.dName.trim().toLowerCase()!==cur.toLowerCase();
   if(isNew)impClear();const set=(id,v)=>{if(v==null||v===""||(typeof v==="number"&&!isFinite(v)))return;const el=$(id);if(!el)return;if(el.tagName==="SELECT"&&![...el.options].some(o=>o.value===String(v)))return;el.value=typeof v==="number"?String(Math.round(v*1000)/1000):v;el.classList.add("fromFile");got.push(IMPL[id])};
@@ -563,7 +563,7 @@ function render0(){
   }
 
   LAST={r0,r1,r2,e0,conc,M,g,xm,tsH:Math.min(7,Math.max(3,Math.round(H))),s,C,L,sim,AB,ABR,eS,e1,price,ask,offer,liab,realP,impliedMult:realMult,st,maxP,P,own,inv,fixes,eqGap,dLFY,dAvg,isSim,vt:($("verdict").querySelector(".vtitle")||{}).textContent||"",vp:($("verdict").querySelector(".vhead .pill")||{}).textContent||"",vc:(($("verdict").querySelector(".vhead .pill")||{}).className||"").replace("pill","").trim()};
-  $("verdict").insertAdjacentHTML("beforeend",`<div class="savebar"><button type="button" id="saveJ">Save to journal</button><button type="button" id="briefBtn" style="background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:8px 16px">Export deal tearsheet (PDF)</button><span class="note">A two-page report to send to your investor, lender or partner.</span><span class="note" id="saveJm"></span></div>`);
+  $("verdict").insertAdjacentHTML("beforeend",`<div class="savebar"><button type="button" id="saveJ">Save to journal</button><button type="button" id="briefBtn" style="background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:8px 16px">Export deal tearsheet (PDF)</button><span class="note">A two-page report to send to your investor, lender or partner. <a href="../sample-tearsheet.html" target="_blank" rel="noopener">See a finished sample</a></span><span class="note" id="saveJm"></span></div>`);
   $("saveJ").onclick=()=>{const fl=C.filter(c=>c.status==="fail"),rv=C.filter(c=>c.status==="review");
     const v=jUpsert({date:new Date().toISOString().slice(0,10),name:s.dName||"Deal",ind:s.dInd,reg:s.dReg,price,basis:offer!=null?"Offer":ask!=null?"Asking":"Assumed",earn:e1,etype:P.sde?"SDE":"EBITDA",bank:maxP,lender:lenderS,investor:invS==="na"?"":invS,
       reason:`Coverage ${x2(dLFY)} vs ${P.minDscr.toFixed(2)}x. ${(fl.length?fl:rv).slice(0,2).map(c=>c.name).join("; ")||"No open flags"}`,src:"Deal screen",kind:"screen",mode,inputs:s,th:thV,sim:sim?{ea:sim.ea,pm:sim.pm,cov:sim.cov,src:sim.src,tests:sim.tests,th:sim.th}:null});
@@ -653,7 +653,7 @@ const BBKEYS=["eqAvail","invEq","bbMult","pack","rate","term","minDscr","eqMin",
 const pick=(o,ks)=>{const r={};ks.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
 const BOXES={dion:Object.assign(pick(DIONBB,BBKEYS),{bb:""}),partner:Object.assign(pick(PARTBB,BBKEYS),{bb:"partner"}),marjorie:Object.assign(pick(MKBB,BBKEYS),{bb:"marjorie"})};
 const myBox=()=>{let sv=null;try{sv=JSON.parse(store.get("bsim-buybox-v02")||"null")}catch(e){}return Object.assign(pick(SAMPLE,BBKEYS),sv&&sv.inds?pick(sv,BBKEYS):{},{bb:""})};
-const BLANKX={src:"teaser",t4:"",t5:"",t6:"",callNotes:"",aSec:"",aDiff:"",thFit:"",thNote:"",abJson:"",t4n:"",t5n:"",t6n:"",offer:"",liab:"",t4s:"",t5s:"",t6s:""};
+const BLANKX={fy:"",src:"teaser",t4:"",t5:"",t6:"",callNotes:"",aSec:"",aDiff:"",thFit:"",thNote:"",abJson:"",t4n:"",t5n:"",t6n:"",offer:"",liab:"",t4s:"",t5s:"",t6s:""};
 const thPre=k=>{const m=thMap()[k]||TH[k];return m?{thFit:m[0],thNote:m[1]}:{}};
 $("bbSel").addEventListener("change",e=>{const v=e.target.value,box=v==="mine"?myBox():BOXES[v];load(Object.assign(read(),{living:"",invEq:""},box,{thesis:v==="dion"?(DIONBB.thesis||""):myTh(v==="marjorie"?MKBB.thesis:"")}));setMode("yes")});
 $("dealSel").addEventListener("change",e=>{const k=e.target.value;if(!k)return;e.target.value="";

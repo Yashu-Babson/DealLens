@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>DealLens · sample deal tearsheet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@page{size:Letter;margin:0.35in 0.4in}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;font-size:7.9pt;color:#1c1f1d;margin:0;line-height:1.27}
+.page{page-break-after:always}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1d3a2a;padding-bottom:4px}
+.brand{font-size:7.3pt;color:#1d3a2a;font-weight:bold;letter-spacing:.06em}
+h1{font-size:13.5pt;margin:2px 0 0;color:#1d3a2a}
+.meta{font-size:7.3pt;color:#555;text-align:right}
+.sub{font-size:7.6pt;color:#444;margin:3px 0 4px}
+.lenses{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0}
+.lens{border:1px solid #cfcac0;padding:4px 6px}
+.lens b{display:block;font-size:7.1pt;text-transform:uppercase;letter-spacing:.05em;color:#555}
+.v{font-weight:bold;font-size:8.3pt}
+.ok{color:#2e6b3a}.open{color:#a85a14}.bad{color:#a8321c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+h2{font-size:8.1pt;background:#1d3a2a;color:#fff;margin:6px 0 3px;padding:2px 5px;letter-spacing:.03em}
+h2 span{font-weight:normal}
+table{width:100%;border-collapse:collapse}
+td,th{padding:1.5px 3.5px;border-bottom:1px solid #e4e0d8;text-align:right;white-space:nowrap}
+th{font-size:7.1pt;color:#333;border-bottom:1.2px solid #1d3a2a}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+td.l,th.l{text-align:left;white-space:normal}
+.m{background:#fbefdf}
+th.m{background:#f3d9b6}
+.t{background:#eef1f4;color:#667}
+th.t{background:#dde3ea}
+.tot td{font-weight:bold;border-top:1px solid #999}
+.dn td{color:#a8321c}
+.note{font-size:6.7pt;color:#666;margin-top:2px}
+.src{color:#8a8a8a;font-size:6.4pt;font-weight:normal}
+.bar{height:7px;background:#1d3a2a;display:inline-block;vertical-align:middle}
+.bar.a{background:#a85a14}
+.legend{display:inline-block;width:10px;height:8px;vertical-align:middle;border:1px solid #ccc}
+.foot{border-top:1px solid #cfcac0;margin-top:5px;padding-top:3px;font-size:6.6pt;color:#666;display:flex;justify-content:space-between}
+.box{border:1px solid #cfcac0;padding:5px 7px}
+.box h3{margin:0 0 3px;font-size:8.2pt}
+.box p{margin:0 0 3px}
+.q{grid-template-columns:1fr 1fr}
+.pill{display:inline-block;padding:1px 7px;border-radius:9px;color:#fff;font-weight:bold;font-size:7pt;letter-spacing:.02em}
+.p-ok{background:#2e6b3a}.p-open{background:#c27a1e}.p-bad{background:#a8321c}
+.lens{border-left:4px solid #ccc}.lens.L-ok{border-left-color:#2e6b3a}.lens.L-open{border-left-color:#c27a1e}
+.cg{background:#dcefdc!important;color:#1f5a2c;font-weight:bold}.ca{background:#fbe7c6!important;color:#8a5212;font-weight:bold}.cr{background:#f6d4cc!important;color:#a8321c;font-weight:bold}
+.up td{color:#2e6b3a}
+.lens .pill{background:none!important;padding:0;border-radius:0;font-size:8.6pt;letter-spacing:.03em}.lens .p-ok{color:#2e6b3a}.lens .p-open{color:#b8670f}
+@media screen{html{background:#e9e6df}body{max-width:8.5in;margin:0 auto;background:#fff;padding:.35in .4in}.page{margin-bottom:.35in;padding-bottom:.2in;border-bottom:8px solid #e9e6df}}
+.ribbon{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d3a2a;color:#fff;font-size:9pt;padding:7px 10px;margin:0 0 10px}.ribbon a{color:#a9e6cd}
+@media print{.ribbon{display:none!important}}
+</style></head><body><div class="ribbon"><span><b>Sample tearsheet.</b> A fictional company from a Babson course simulation; figures are illustrative. Print or save as PDF from your browser.</span><a href="https://yashu-babson.github.io/DealLens/" style="white-space:nowrap">Open DealLens →</a></div>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+<div class="top">
+  <div><div class="brand">DEALLENS · DEAL TEARSHEET · PAGE 1 OF 2</div>
+  <h1>GS-2253 · Packaging distributor with managed-inventory programs</h1></div>
+  <div class="meta">Sample · prepared with DealLens<br>Course simulation; fictional company</div>
+</div>
+<div class="sub">Distribution · Brantwood, MA · Founded 1958 · 41 employees · ~620 customers · Warehouse leased to 2030 <span class="src">[M1–M7]</span> · Broker: Granite State Business Advisors · <b>Asking $7.10M</b> <span class="src">[M1]</span> · <b>My indication $5.70M + up to $0.80M</b> <span class="src">[L]</span></div>
+
+<div class="lenses">
+  <div class="lens L-ok"><b>Lender</b><span class="pill p-ok">PASS · BASE</span><br>1.63x in year 1; 1.53x on the 2-year average (min 1.25x). <span class="bad">Downside drops to 0.90x by 2028.</span></div>
+  <div class="lens L-open"><b>Investor</b><span class="pill p-open">OPEN</span><br>Upside 13.6x, base 9.5x, downside 0.3x on a thin equity cheque. Two risks decide which.</div>
+  <div class="lens L-ok"><b>Buyer</b><span class="pill p-ok">STRONG FIT</span><br>Managed inventory and buying discipline; 6-month owner transition.</div>
+  <div class="lens L-open"><b>Seller</b><span class="pill p-open">GAP $1.40M</span><br>Asking 5.0x seller's earnings; my base price is 5.0x earnings without rebates.</div>
+</div>
+
+<h2>KEY STATISTICS ($000) <span>· <span class="legend" style="background:#fbefdf"></span> modelled by DealLens · <span class="legend" style="background:#eef1f4"></span> not provided yet</span></h2>
+<table>
+  <tr><th>Fiscal year (Dec)</th><th>2023A</th><th>2024A</th><th>2025A</th><th class="t">TTM</th><th class="m">2026E</th><th class="m">2027E</th><th class="m">2028E</th><th class="m">2029E</th><th class="m">2030E</th><th class="l">Source</th></tr>
+  <tr><td>Revenue</td><td>12,450</td><td>12,850</td><td>13,200</td><td class="t">request</td><td class="m">13,464</td><td class="m">13,733</td><td class="m">14,008</td><td class="m">14,288</td><td class="m">14,574</td><td class="l src">M9 · A1</td></tr>
+  <tr><td>&nbsp;&nbsp;Growth</td><td>–</td><td>3.2%</td><td>2.7%</td><td class="t"></td><td class="m">2.0%</td><td class="m">2.0%</td><td class="m">2.0%</td><td class="m">2.0%</td><td class="m">2.0%</td><td class="l src">C · A1</td></tr>
+  <tr><td>&nbsp;&nbsp;Supplier rebates (in revenue)</td><td>276</td><td>278</td><td>280</td><td class="t"></td><td class="m">280</td><td class="m">280</td><td class="m">280</td><td class="m">280</td><td class="m">280</td><td class="l src">M9</td></tr>
+  <tr><td>Gross margin</td><td>36.7%</td><td>34.4%</td><td>35.3%</td><td class="t"></td><td class="m">35.3%</td><td class="m">35.3%</td><td class="m">35.3%</td><td class="m">35.3%</td><td class="m">35.3%</td><td class="l src">M9 · A2</td></tr>
+  <tr><td>Seller's adjusted EBITDA</td><td>1,550</td><td>1,310</td><td>1,420</td><td class="t"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="l src">M9</td></tr>
+  <tr class="tot"><td>Buyer's adjusted EBITDA</td><td>1,488</td><td>1,239</td><td>1,361</td><td class="t"></td><td class="m">1,388</td><td class="m">1,416</td><td class="m">1,444</td><td class="m">1,473</td><td class="m">1,503</td><td class="l src">C (p.2)</td></tr>
+  <tr><td>&nbsp;&nbsp;Margin</td><td>12.0%</td><td>9.6%</td><td>10.3%</td><td class="t"></td><td class="m">10.3%</td><td class="m">10.3%</td><td class="m">10.3%</td><td class="m">10.3%</td><td class="m">10.3%</td><td class="l src">A2</td></tr>
+  <tr><td>Capex (13% of earnings)</td><td></td><td></td><td></td><td class="t"></td><td class="m">(180)</td><td class="m">(184)</td><td class="m">(188)</td><td class="m">(192)</td><td class="m">(195)</td><td class="l src">A3</td></tr>
+  <tr><td>Debt service (SBA + note interest)</td><td></td><td></td><td></td><td class="t"></td><td class="m">(740)</td><td class="m">(740)</td><td class="m">(740)</td><td class="m">(740)</td><td class="m">(740)</td><td class="l src">A4</td></tr>
+  <tr class="tot"><td>Cash after debt service</td><td></td><td></td><td></td><td class="t"></td><td class="m">468</td><td class="m">492</td><td class="m">517</td><td class="m">542</td><td class="m">568</td><td class="l src">C</td></tr>
+  <tr class="up"><td>Coverage · upside</td><td></td><td></td><td></td><td class="t"></td><td class="cg">1.70x</td><td class="cg">1.81x</td><td class="cg">1.93x</td><td class="cg">2.05x</td><td class="cg">2.18x</td><td class="l src">A6</td></tr>
+  <tr class="tot"><td>Coverage (min 1.25x) · base</td><td></td><td></td><td></td><td class="t"></td><td class="cg">1.63x</td><td class="cg">1.67x</td><td class="cg">1.70x</td><td class="cg">1.73x</td><td class="cg">1.77x</td><td class="l src">C</td></tr>
+  <tr class="dn"><td>Coverage · downside</td><td></td><td></td><td></td><td class="t"></td><td class="cg">1.30x</td><td class="ca">1.10x</td><td class="cr">0.90x</td><td class="cr">0.94x</td><td class="cr">0.97x</td><td class="l src">A5</td></tr>
+  <tr class="up"><td>Cash after debt service · upside</td><td></td><td></td><td></td><td class="t"></td><td class="m">521</td><td class="m">603</td><td class="m">689</td><td class="m">780</td><td class="m">875</td><td class="l src">A6</td></tr>
+  <tr class="dn"><td>Cash after debt service · downside</td><td></td><td></td><td></td><td class="t"></td><td class="m">225</td><td class="m">76</td><td class="m">(71)</td><td class="m">(46)</td><td class="m">(20)</td><td class="l src">A5</td></tr>
+</table>
+<div class="note"><b>Scenarios (DealLens defaults, editable):</b> <b>Upside</b> +4% a year from more VMI sites and e-commerce, margin +0.25 pt a year, rebates kept, Customer A renewed. <b>Base</b> +2%, margin held. <b>Downside</b> rebates lost from 2026, Customer A (15% of revenue) lost after June 2027. Coverage: green ≥1.25x, amber 1.0–1.25x, red &lt;1.0x. Source: M = memorandum section, C = calculation, A = assumption (page 2). TTM (trailing twelve months to latest month) is not in the memorandum: request it, since the quality-of-earnings review will start from it.</div>
+
+<div class="grid">
+<div>
+  <h2>SOURCES AND USES AT $5.70M <span>(illustrative)</span></h2>
+  <table>
+    <tr><th>Uses</th><th>$000</th><th class="l">Sources</th><th>$000</th><th>%</th></tr>
+    <tr><td>Purchase price: assets incl. normal working capital</td><td>5,700</td><td class="m l">SBA 7(a), 10 yrs, 9.75%</td><td class="m">4,275</td><td class="m">75%</td></tr>
+    <tr><td></td><td></td><td class="m l">Seller note, 6%, full standby</td><td class="m">855</td><td class="m">15%</td></tr>
+    <tr><td></td><td></td><td class="m l">Buyer + investor equity</td><td class="m">570</td><td class="m">10%</td></tr>
+    <tr class="tot"><td>Total uses</td><td>5,700</td><td class="l">Total sources</td><td>5,700</td><td>100%</td></tr>
+  </table>
+  <div class="note">Seller keeps $650K cash and repays the $710K line and equipment note from proceeds [M9]. Excludes fees and a new working-capital line.</div>
+
+  <h2>VALUATION</h2>
+  <table>
+    <tr><th>Price ÷ earnings (2025)</th><th>Asking $7.10M</th><th>Mine $5.70M</th></tr>
+    <tr><td>Seller's earnings $1.42M</td><td>5.0x</td><td>4.0x</td></tr>
+    <tr><td>Buyer's earnings $1.36M</td><td>5.2x</td><td>4.2x</td></tr>
+    <tr><td>Without rebates $1.14M</td><td>6.2x</td><td>5.0x</td></tr>
+    <tr><td>Most price that keeps 1.25x coverage</td><td colspan="2" style="text-align:center">$7.30M at this structure</td></tr>
+    <tr><td>Industry benchmark</td><td colspan="2" style="text-align:center;color:#888">not yet connected</td></tr>
+  </table>
+
+  <h2>EXIT AT YEAR 5 (2030) <span>· same multiple, 4.2x</span></h2>
+  <table>
+    <tr><th></th><th class="m">Upside</th><th class="m">Base</th><th class="m">Downside</th></tr>
+    <tr><td>Enterprise value</td><td class="m">7,776</td><td class="m">6,290</td><td class="m">3,460</td></tr>
+    <tr><td>Less SBA balance and seller note</td><td class="m">(3,481)</td><td class="m">(3,481)</td><td class="m">(3,481)</td></tr>
+    <tr><td>Cash returned over 5 years</td><td class="m">3,468</td><td class="m">2,587</td><td class="m">164</td></tr>
+    <tr class="tot"><td>Equity multiple on $570K</td><td class="cg">13.6x</td><td class="cg">9.5x</td><td class="cr">0.3x</td></tr>
+  </table>
+  <div class="note">High leverage (90% debt) multiplies both outcomes. Details by party on page 2.</div>
+</div>
+
+<div>
+  <h2>REVENUE MIX (2025) <span class="src" style="color:#cfe">[M4]</span></h2>
+  <table>
+    <tr><td>Manufacturers</td><td class="l"><span class="bar" style="width:76px"></span> 38%</td></tr>
+    <tr><td>E-commerce & fulfilment</td><td class="l"><span class="bar" style="width:56px"></span> 28%</td></tr>
+    <tr><td>Food processors</td><td class="l"><span class="bar" style="width:48px"></span> 24%</td></tr>
+    <tr><td>Other</td><td class="l"><span class="bar" style="width:20px"></span> 10%</td></tr>
+  </table>
+
+  <h2>CONCENTRATION <span class="src" style="color:#cfe">[M4, M5]</span></h2>
+  <table>
+    <tr><td>Largest customer (A, since 2022)</td><td class="l"><span class="bar a" style="width:30px"></span> 15%</td></tr>
+    <tr><td>Top 5 customers</td><td class="l"><span class="bar a" style="width:68px"></span> 34%</td></tr>
+    <tr><td>Top 10 customers</td><td class="l"><span class="bar a" style="width:88px"></span> 44%</td></tr>
+    <tr><td>Two converters, share of corrugated</td><td class="l"><span class="bar a" style="width:120px"></span> 60%</td></tr>
+  </table>
+
+  <h2>PEOPLE AND TRANSITION <span class="src" style="color:#cfe">[M2, M6, M11]</span></h2>
+  <table>
+    <tr><td>Hal Brewster, owner (71)</td><td class="l">Suppliers, ~30 key customers; 6-month handover</td></tr>
+    <tr><td>Craig Mattson, VP sales</td><td class="l">Largest accounts; owner's son-in-law</td></tr>
+    <tr><td>Dave Okafor, operations</td><td class="l">Built VMI (70 sites) in 2015; since 2004</td></tr>
+  </table>
+
+  <h2>COVERAGE BY SCENARIO <span>· minimum 1.25x</span></h2>
+<svg viewBox="0 0 360 112" style="width:100%;height:auto">
+<rect x="30" y="67.6" width="262" height="26.4" fill="#f9e3dd"/>
+<line x1="30" x2="292" y1="67.6" y2="67.6" stroke="#a8321c" stroke-dasharray="4 3"/>
+<text x="38" y="109" font-size="9" text-anchor="middle" fill="#555">2026</text><text x="100" y="109" font-size="9" text-anchor="middle" fill="#555">2027</text><text x="162" y="109" font-size="9" text-anchor="middle" fill="#555">2028</text><text x="224" y="109" font-size="9" text-anchor="middle" fill="#555">2029</text><text x="286" y="109" font-size="9" text-anchor="middle" fill="#555">2030</text>
+<text x="26" y="85.3" font-size="8" text-anchor="end" fill="#888">1.00x</text><text x="26" y="70.6" font-size="8" text-anchor="end" fill="#888">1.25x</text><text x="26" y="55.9" font-size="8" text-anchor="end" fill="#888">1.50x</text><text x="26" y="26.6" font-size="8" text-anchor="end" fill="#888">2.00x</text>
+<polyline points="38,41.2 100,34.7 162,27.7 224,20.7 286,13.0" fill="none" stroke="#6fae7a" stroke-width="2.2"/>
+<polyline points="38,45.3 100,43.0 162,41.2 224,39.4 286,37.1" fill="none" stroke="#1d3a2a" stroke-width="2.4"/>
+<polyline points="38,64.7 100,76.4 162,88.1 224,85.8 286,84.0" fill="none" stroke="#a8321c" stroke-width="2.2"/>
+<text x="292" y="16.0" font-size="9" fill="#2e6b3a">Upside</text>
+<text x="292" y="40.1" font-size="9" fill="#1d3a2a">Base</text>
+<text x="292" y="87.0" font-size="9" fill="#a8321c">Downside</text>
+</svg>
+</div>
+</div>
+<div class="foot"><span>Sources and assumptions are listed on page 2. Figures from the seller's memorandum, not verified.</span><span>DealLens · one deal, four lenses</span></div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+<div class="top">
+  <div><div class="brand">DEALLENS · DEAL TEARSHEET · PAGE 2 OF 2</div>
+  <h1>GS-2253 · The four lenses in detail</h1></div>
+  <div class="meta">Sample · prepared with DealLens<br>Course simulation; fictional company</div>
+</div>
+
+<div class="grid" style="margin-top:6px">
+  <div class="box"><h3 class="ok">Lender · Can the business pay its debt if a year is worse?</h3>
+    <table>
+      <tr><td>Earnings the lender counts (2025, buyer's)</td><td>$1,361K</td></tr>
+      <tr><td>Two-year average (2024–25)</td><td>$1,300K</td></tr>
+      <tr><td>SBA loan / annual payment</td><td>$4,275K / $688K</td></tr>
+      <tr><td>Coverage, year 1 · 2-year average basis</td><td>1.63x · 1.53x</td></tr>
+      <tr><td class="bad">Coverage, downside, 2028</td><td class="bad">0.90x</td></tr>
+    </table>
+    <p class="note">Passes on history. The risk is forward: losing rebates and Customer A together breaks coverage. Lender will ask for the rebate history in bank statements.</p></div>
+
+  <div class="box"><h3 class="open">Investor · How much will the cash grow, and how sure is it?</h3>
+    <table>
+      <tr><td>Equity in (buyer + investor; split to agree)</td><td>$570K</td></tr>
+      <tr><td>Upside, year 5: multiple</td><td>13.6x</td></tr>
+      <tr><td>Base case, year 5: multiple · yearly return</td><td>9.5x · ~99%</td></tr>
+      <tr><td>Downside, year 5: multiple</td><td class="bad">0.3x</td></tr>
+      <tr><td>Target return</td><td>25% a year</td></tr>
+    </table>
+    <p class="note">The base return comes mostly from debt paid down and cash generated, not from a higher exit multiple. Because the cheque is small, the outcome swings on the two risks.</p></div>
+
+  <div class="box"><h3 class="ok">Buyer · Can I build something worth owning?</h3>
+    <table>
+      <tr><td>President's salary (in the numbers)</td><td>$175K</td></tr>
+      <tr><td>Cash after debt service, year 1 (base)</td><td>$468K</td></tr>
+      <tr><td>Owner transition</td><td>6 months + 12 by phone</td></tr>
+    </table>
+    <p class="note">Fit: managed inventory and purchasing, where small decisions move profit. First year: learn from the owner and team; change nothing on price.</p></div>
+
+  <div class="box"><h3 class="open">Seller · Am I paid what I believe it's worth, and how sure is the money?</h3>
+    <table>
+      <tr><td>Asking · my base price</td><td>$7,100K · $5,700K</td></tr>
+      <tr><td>Gap · bridged by the contingent payment</td><td>$1,400K · up to $800K</td></tr>
+      <tr><td>Cash at closing (SBA + equity)</td><td>$4,845K</td></tr>
+      <tr><td>Seller note, paid after the bank</td><td>$855K</td></tr>
+    </table>
+    <p class="note">Most of the gap is the rebates, which I value lower because they are agreed one year at a time.</p></div>
+</div>
+
+<h2>ADD-BACKS: FROM THE SELLER'S EARNINGS TO MINE ($000) <span class="src" style="color:#cfe">[M9]</span></h2>
+<table>
+  <tr><th>Add-back</th><th>2023</th><th>2024</th><th>2025</th><th class="l">My call</th><th class="l">Question for the owner / evidence</th></tr>
+  <tr><td>Depreciation · interest</td><td>197</td><td>199</td><td>204</td><td class="l"><span class="pill p-ok">ACCEPT</span></td><td class="l">Standard: non-cash, and the seller repays the debt</td></tr>
+  <tr><td>Officer salary above a $175K president</td><td>65</td><td>70</td><td>80</td><td class="l"><span class="pill p-ok">ACCEPT</span></td><td class="l">Check $175K against local pay for the role</td></tr>
+  <tr><td>Owner's personal expenses</td><td>38</td><td>40</td><td>41</td><td class="l"><span class="pill p-open">HOLD</span></td><td class="l">Receipts or ledger lines; a lender won't count it without them</td></tr>
+  <tr><td>One-time items</td><td>24</td><td>31</td><td>18</td><td class="l"><span class="pill p-bad">REJECT</span></td><td class="l">A different "one-time" cost every year is a cost of business</td></tr>
+  <tr class="tot"><td>Seller's → buyer's adjusted EBITDA</td><td>1,550 → 1,488</td><td>1,310 → 1,239</td><td>1,420 → 1,361</td><td></td><td></td></tr>
+</table>
+
+<div class="grid">
+<div>
+  <h2>INVESTOR'S TESTS</h2>
+  <table>
+    <tr><th>Test</th><th class="l">Result</th><th class="l">Evidence</th></tr>
+    <tr><td>Place</td><td class="l"><span class="pill p-ok">PASS</span></td><td class="l">New England, a drive from Boston</td></tr>
+    <tr><td>Size</td><td class="l"><span class="pill p-ok">PASS</span></td><td class="l">$1.36M buyer's earnings</td></tr>
+    <tr><td>Price</td><td class="l"><span class="pill p-ok">PASS</span></td><td class="l">4.2x buyer's earnings at $5.70M</td></tr>
+    <tr><td>Ownable</td><td class="l"><span class="pill p-ok">PASS</span></td><td class="l">No trade licence needed</td></tr>
+    <tr><td>Sturdy</td><td class="l"><span class="pill p-open">OPEN</span></td><td class="l">Rebates unwritten; Customer A to June 2027</td></tr>
+    <tr><td>Real seller</td><td class="l"><span class="pill p-ok">PASS</span></td><td class="l">Retiring at 71; will carry a note</td></tr>
+  </table>
+</div>
+<div>
+  <h2>OPEN POINTS BEFORE A LETTER OF INTENT</h2>
+  <table>
+    <tr><td>1</td><td class="l">Both converters: 2027 programs in writing; rebate history in bank statements</td></tr>
+    <tr><td>2</td><td class="l">Customer A: supply agreement extended beyond June 2027</td></tr>
+    <tr><td>3</td><td class="l">Receipts for personal-expense add-backs</td></tr>
+    <tr><td>4</td><td class="l">TTM figures to the latest month of 2026</td></tr>
+    <tr><td>5</td><td class="l">Craig Mattson's role after closing, agreed with the owner</td></tr>
+    <tr><td>6</td><td class="l">Working-capital level and a new line for inventory</td></tr>
+    <tr><td>7</td><td class="l">SBA eligibility confirmed by the lender</td></tr>
+  </table>
+</div>
+</div>
+
+<div class="grid"><div><h2>DEAL TIMELINE</h2>
+  <table>
+    <tr><td>25 / 28 Nov</td><td class="l">Indication sent / revised</td></tr>
+    <tr><td>1 Dec</td><td class="l">Owner meeting</td></tr>
+    <tr><td>11 Dec</td><td class="l">Target letter of intent</td></tr>
+    <tr><td>+60 days</td><td class="l">Diligence and quality of earnings</td></tr>
+    <tr><td>31 Mar 2027</td><td class="l">Target closing</td></tr>
+  </table></div><div></div></div>
+<h2>SOURCES AND ASSUMPTIONS</h2>
+<table>
+  <tr><td style="width:44px"><b>M1–M11</b></td><td class="l">Confidential information memorandum, GS-2253 (Granite State Business Advisors, Nov 2026), by section: 1 summary · 2 history · 4 customers · 5 operations · 6 people · 7 facilities · 9 financials · 11 transaction</td></tr>
+  <tr><td><b>L</b></td><td class="l">My revised indication of interest, 28 Nov 2026</td></tr>
+  <tr><td><b>C</b></td><td class="l">DealLens calculation from the figures above</td></tr>
+  <tr><td><b>A1–A6</b></td><td class="l">DealLens assumptions: (1) revenue +2% a year; (2) buyer's 2025 margin held; (3) capex 13% of earnings; (4) SBA 7(a) 9.75% over 10 years, seller note 6% interest-only on full standby, structure 75/15/10 illustrative; (5) downside: rebates lost from 2026, Customer A lost after June 2027; (6) upside: +4% a year, margin +0.25 pt a year, rebates kept, Customer A renewed</td></tr>
+</table>
+<div class="foot"><span>Figures come from the seller's materials and have not been verified. Analysis support only, not lending or investment advice.</span><span>DealLens · one deal, four lenses</span></div>
+</div>
+</body></html>
