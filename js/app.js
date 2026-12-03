@@ -142,6 +142,132 @@ const BRIEF_CSS=`*{box-sizing:border-box}body{margin:0;background:#fff}
 .brief .mark{background:var(--deep);color:#d3ece2;padding:7px 28px;display:flex;justify-content:space-between;font-size:10px}.brief .mark b{color:#fff}
 @media print{.brief{border:0;max-width:none}.brief .sheet+.sheet{break-before:page;border-top:0}@page{margin:8mm}}
 @media (max-width:640px){.kp,.views{grid-template-columns:minmax(0,1fr)}.brief .band{flex-direction:column;align-items:flex-start}.brief .meta{text-align:left}}`;
+// ---- tearsheet (page 1 of the deal brief)
+const TS_CSS=`.brief .ts{padding:10px 26px 8px;font-size:11px;color:#1c1f1d}
+.brief .ts .tshead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid var(--deep);padding-bottom:4px}
+.brief .ts .tsk{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--deep);text-transform:uppercase}
+.brief .ts h1{font-size:19px;margin:2px 0 0;color:var(--deep)}
+.brief .ts .tsm{font-size:10px;color:#555;text-align:right}
+.brief .ts .tssub{font-size:10.5px;color:#444;margin:4px 0 5px}
+.brief .ts .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:5px 0}
+.brief .ts .tl>div{border:1px solid #cfcac0;border-left:4px solid #bbb;padding:4px 7px;font-size:10px;line-height:1.3}
+.brief .ts .tl>div.pass{border-left-color:var(--pass)}.brief .ts .tl>div.review,.brief .ts .tl>div.gap{border-left-color:#c27a1e}.brief .ts .tl>div.fail{border-left-color:var(--fail)}
+.brief .ts .tl b{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.brief .ts .tl strong{display:block;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase}
+.brief .ts .tl .pass strong{color:var(--pass)}.brief .ts .tl .review strong,.brief .ts .tl .gap strong{color:#b8670f}.brief .ts .tl .fail strong{color:var(--fail)}.brief .ts .tl .na strong{color:#777}
+.brief .ts h2{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;background:var(--deep);color:#fff;margin:7px 0 3px;padding:3px 6px;display:block}
+.brief .ts h2:after{display:none}.brief .ts h2 span{font-weight:400;text-transform:none;letter-spacing:0}
+.brief .ts table{font-size:10.5px}.brief .ts th{font-size:9px;padding:2px 4px;text-align:right;border-bottom:1.5px solid var(--deep);color:#333}
+.brief .ts td{padding:2px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid #e6e2da;font-family:inherit}
+.brief .ts tr td:first-child{border-left:0;font-weight:400;text-align:left;white-space:normal}.brief .ts th:first-child{text-align:left}
+.brief .ts td.l,.brief .ts th.l{text-align:left;white-space:normal}
+.brief .ts .m{background:#fbefdf}.brief .ts th.m{background:#f3d9b6}.brief .ts .t{background:#eef1f4;color:#667}.brief .ts th.t{background:#dde3ea}
+.brief .ts tr.tot td{font-weight:700;border-top:1px solid #999}.brief .ts tr.up td{color:var(--pass)}.brief .ts tr.dn td{color:var(--fail)}
+.brief .ts .cg{background:#dcefdc!important;color:#1f5a2c;font-weight:700}.brief .ts .ca{background:#fbe7c6!important;color:#8a5212;font-weight:700}.brief .ts .cr{background:#f6d4cc!important;color:#a8321c;font-weight:700}
+.brief .ts .src{color:#8a8a8a;font-size:8.5px}
+.brief .ts .nt{font-size:9px;color:#666;margin:3px 0 0;line-height:1.35}
+.brief .ts .g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.brief .ts .bar{display:inline-block;height:8px;background:#b8670f;vertical-align:middle;margin-right:4px}
+.brief .ts .tf{border-top:1px solid #cfcac0;margin-top:6px;padding-top:3px;font-size:9px;color:#666;display:flex;justify-content:space-between}`;
+function tsScen(B,gr,dm,loss){
+  const P=B.P,st=B.st,M=B.M,H=B.tsH,r2=B.r2,mg=B.r2?B.e1/B.r2:0,conc=(B.conc||0)/100;
+  const rows=[];let fcf=0;
+  for(let y=1;y<=H;y++){
+    const rev=r2*Math.pow(1+gr,y);let E=rev*Math.max(0,mg+dm*y);
+    if(loss)E-=r2*conc*0.2*(y===1?0.5:1);
+    E=Math.max(0,E);
+    const c=M.cash(E);
+    const ds=(y<=P.term?st.senior*af(P.rate,P.term):0)+(y<=P.snTerm?st.sn*af(P.snRate,P.snTerm):0);
+    const p1=bal(st.senior,P.rate,P.term,y-1)-bal(st.senior,P.rate,P.term,y),p2=bal(st.sn,P.snRate,P.snTerm,y-1)-bal(st.sn,P.snRate,P.snTerm,y);
+    const tax=Math.max(0,P.tax*(c-Math.max(0,ds-p1-p2)));
+    fcf+=c-ds-tax;
+    rows.push({rev,E,c,ds,after:c-ds,cov:ds>0?c/ds:Infinity});
+  }
+  const EH=rows.length?rows[rows.length-1].E:0,ev=EH*B.xm,debt=bal(st.senior,P.rate,P.term,H)+bal(st.sn,P.snRate,P.snTerm,H);
+  return {rows,ev,debt,fcf,mult:st.equity>0?(ev-debt+fcf)/st.equity:null};
+}
+function tsPage1(B,name,dt,by,stage){
+  const s=B.s,P=B.P,st=B.st,H=B.tsH,g=B.g||0,mn=P.minDscr;
+  const k=v=>v==null||!isFinite(v)?"":(v<0?"(":"")+Math.round(Math.abs(v)*1000).toLocaleString("en-US")+(v<0?")":"");
+  const pc=v=>v==null||!isFinite(v)?"":(v*100).toFixed(1)+"%";
+  const cv=v=>!isFinite(v)?"n/a":v.toFixed(2)+"x";
+  const cc=v=>!isFinite(v)||v>=mn?"cg":v>=1?"ca":"cr";
+  const hasConc=(B.conc||0)>0;
+  const up=tsScen(B,g+0.02,0.0025,false),ba=tsScen(B,g,0,false),dn=hasConc?tsScen(B,g,0,true):tsScen(B,g-0.02,-0.0025,false);
+  const yrs=[];for(let y=1;y<=H;y++)yrs.push(y);
+  const dsrc=SRCL[s.src||"teaser"]||"Deal inputs";
+  const hist=[B.r0,B.r1,B.r2],ehist=[null,B.e0,B.e1],mg=B.r2?B.e1/B.r2:null;
+  const gr=i=>hist[i]!=null&&hist[i-1]!=null&&hist[i-1]>0?hist[i]/hist[i-1]-1:null;
+  const M5=a=>a.map(v=>`<td class="m">${v}</td>`).join("");
+  const blank=`<td></td><td></td><td></td><td class="t"></td>`;
+  const lab={pass:"Pass",review:"Open",fail:"Fail",gap:"Small gap",na:"Not needed"};
+  const first=t=>{const x=(t||"").split(/(?<=[.])\s+/)[0]||"";return x.length>150?x.slice(0,147)+"…":x};
+  const lens=B.L.map(l=>`<div class="${l.c}"><b>${l.k}</b><strong>${esc(l.lb||lab[l.c]||l.c)}</strong>${first(l.r)}</div>`).join("");
+  // coverage chart
+  const all=[...up.rows,...ba.rows,...dn.rows].map(r=>r.cov).filter(isFinite);
+  const hi=Math.max(mn+0.5,...all,1.5),lo=Math.min(0.8,...all);
+  const X=i=>52+i*(236/Math.max(1,H-1)),Y=v=>6+(hi-Math.min(hi,Math.max(lo,v)))/(hi-lo)*88;
+  const line=(sc,col,w)=>`<polyline points="${sc.rows.map((r,i)=>X(i)+","+Y(isFinite(r.cov)?r.cov:hi).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+  const tag=(sc,col,t)=>{const r=sc.rows[sc.rows.length-1];return `<text x="${X(H-1)+6}" y="${(Y(isFinite(r.cov)?r.cov:hi)+3).toFixed(1)}" font-size="9" fill="${col}">${t}</text>`};
+  const chart=`<svg viewBox="0 0 360 112" style="width:100%;height:auto;font-family:Arial,Helvetica,sans-serif"><rect x="46" y="${Y(mn).toFixed(1)}" width="246" height="${(Y(lo)-Y(mn)).toFixed(1)}" fill="#f9e3dd"/><line x1="46" x2="292" y1="${Y(mn).toFixed(1)}" y2="${Y(mn).toFixed(1)}" stroke="#a8321c" stroke-dasharray="4 3"/>${yrs.map((y,i)=>`<text x="${X(i)}" y="109" font-size="9" text-anchor="middle" fill="#555">Yr ${y}</text>`).join("")}${[1,mn,hi>2.2?2:1.5].map(v=>`<text x="42" y="${(Y(v)+3).toFixed(1)}" font-size="8" text-anchor="end" fill="#888">${v.toFixed(2)}x</text>`).join("")}${line(up,"#6fae7a",2.2)}${line(ba,"#1d3a2a",2.4)}${line(dn,"#a8321c",2.2)}${tag(up,"#2e6b3a","Upside")}${tag(ba,"#1d3a2a","Base")}${tag(dn,"#a8321c","Downside")}</svg>`;
+  const nP=B.C.filter(c=>c.status==="pass").length,nO=B.C.filter(c=>c.status==="review").length,nF=B.C.filter(c=>c.status==="fail").length;
+  const open=B.C.filter(c=>c.status!=="pass").slice(0,4);
+  const priceT=B.offer!=null?"My offer":B.ask!=null?"Asking":"Assumed price";
+  const eqN=B.inv>0?"Buyer + investor equity":"Buyer equity";
+  const downTxt=hasConc?`largest customer (${B.conc}% of revenue) lost from year 2, losing ~20% contribution on its sales`:`growth ${((g-0.02)*100).toFixed(1)}% a year and margin −0.25 pt a year`;
+  return `<div class="sheet"><div class="ts">
+  <div class="tshead"><div><div class="tsk">DealLens · deal tearsheet · page 1 of 2</div><h1>${esc(name)}</h1></div><div class="tsm">${dt}${by?" · "+esc(by):""}${stage?"<br>Numbers from "+stage:""}</div></div>
+  <div class="tssub">${esc(s.dInd||"")}${s.dReg?" · "+esc(s.dReg):""}${n(s.emp)?" · "+n(s.emp)+" employees":""}${B.ask!=null?" · <b>Asking "+money(B.ask)+"</b>":""}${B.offer!=null?" · <b>My offer "+money(B.offer)+"</b>":""}</div>
+  <div class="tl">${lens}</div>
+  <h2>Key statistics ($000) <span>· shaded orange = modelled by DealLens · grey = not provided yet</span></h2>
+  <table><thead><tr><th>Year</th><th>2 yrs ago</th><th>Last year</th><th>Latest</th><th class="t">TTM</th>${yrs.map(y=>`<th class="m">Yr ${y}</th>`).join("")}<th class="l">Source</th></tr></thead><tbody>
+  <tr><td>Revenue</td>${hist.map(v=>`<td>${k(v)}</td>`).join("")}<td class="t">request</td>${M5(ba.rows.map(r=>k(r.rev)))}<td class="l src">${dsrc} · A</td></tr>
+  <tr><td>&nbsp;&nbsp;Growth</td><td>–</td><td>${pc(gr(1))}</td><td>${pc(gr(2))}</td><td class="t"></td>${M5(yrs.map(()=>pc(g)))}<td class="l src">C · A</td></tr>
+  <tr><td>Seller's adjusted earnings</td><td></td><td></td><td>${k(B.eS)}</td><td class="t"></td>${M5(yrs.map(()=>""))}<td class="l src">${dsrc}</td></tr>
+  <tr class="tot"><td>My earnings (after add-backs)</td>${ehist.map(v=>`<td>${k(v)}</td>`).join("")}<td class="t"></td>${M5(ba.rows.map(r=>k(r.E)))}<td class="l src">C</td></tr>
+  <tr><td>&nbsp;&nbsp;Margin</td><td></td><td></td><td>${pc(mg)}</td><td class="t"></td>${M5(yrs.map(()=>pc(mg)))}<td class="l src">A</td></tr>
+  <tr><td>Cash for debt (after capex${P.sde?", manager":""}${P.living?", living":""})</td>${blank}${M5(ba.rows.map(r=>k(r.c)))}<td class="l src">A</td></tr>
+  <tr><td>Debt service</td>${blank}${M5(ba.rows.map(r=>k(-r.ds)))}<td class="l src">A</td></tr>
+  <tr class="tot"><td>Cash after debt service</td>${blank}${M5(ba.rows.map(r=>k(r.after)))}<td class="l src">C</td></tr>
+  <tr class="up"><td>Coverage · upside</td>${blank}${up.rows.map(r=>`<td class="${cc(r.cov)}">${cv(r.cov)}</td>`).join("")}<td class="l src">A</td></tr>
+  <tr class="tot"><td>Coverage (min ${mn.toFixed(2)}x) · base</td>${blank}${ba.rows.map(r=>`<td class="${cc(r.cov)}">${cv(r.cov)}</td>`).join("")}<td class="l src">C</td></tr>
+  <tr class="dn"><td>Coverage · downside</td>${blank}${dn.rows.map(r=>`<td class="${cc(r.cov)}">${cv(r.cov)}</td>`).join("")}<td class="l src">A</td></tr>
+  <tr class="up"><td>Cash after debt service · upside</td>${blank}${M5(up.rows.map(r=>k(r.after)))}<td class="l src">A</td></tr>
+  <tr class="dn"><td>Cash after debt service · downside</td>${blank}${M5(dn.rows.map(r=>k(r.after)))}<td class="l src">A</td></tr>
+  </tbody></table>
+  <p class="nt"><b>Scenarios (defaults):</b> <b>Upside</b> growth +2 pts on my case, margin +0.25 pt a year. <b>Base</b> my growth case (${(g*100).toFixed(1)}% a year), margin held. <b>Downside</b> ${downTxt}. Coverage: green ≥${mn.toFixed(2)}x, amber 1.0–${mn.toFixed(2)}x, red &lt;1.0x. Source: ${dsrc} = deal inputs, C = calculation, A = assumption (page 2). TTM is not in the deal inputs: request it, since the quality-of-earnings review will start from it.</p>
+  <div class="g2"><div>
+   <h2>Sources and uses at ${money(B.price)}</h2>
+   <table><thead><tr><th class="l">Uses</th><th>$000</th><th class="l">Sources</th><th>$000</th><th>%</th></tr></thead><tbody>
+   <tr><td>${priceT}</td><td>${k(B.price)}</td><td class="m l">Bank loan, ${P.term} yrs, ${(P.rate*100).toFixed(2)}%</td><td class="m">${k(st.senior)}</td><td class="m">${B.price?Math.round(st.senior/B.price*100)+"%":""}</td></tr>
+   <tr><td>${B.liab>0?"Liabilities taken on":""}</td><td>${B.liab>0?k(B.liab):""}</td><td class="m l">Seller note, ${(P.snRate*100).toFixed(0)}%, ${P.snTerm} yrs</td><td class="m">${k(st.sn)}</td><td class="m">${B.price?Math.round(st.sn/B.price*100)+"%":""}</td></tr>
+   <tr><td></td><td></td><td class="m l">${eqN}</td><td class="m">${k(st.equity)}</td><td class="m">${B.price?Math.round(st.equity/B.price*100)+"%":""}</td></tr>
+   <tr class="tot"><td>Total uses</td><td>${k(B.price+(B.liab||0))}</td><td class="l">Total sources</td><td>${k(st.senior+st.sn+st.equity)}</td><td></td></tr></tbody></table>
+   <h2>Valuation</h2>
+   <table><thead><tr><th class="l">Price ÷ earnings</th><th>${B.ask!=null?"Asking "+money(B.ask):""}</th><th>${money(B.price)}</th></tr></thead><tbody>
+   <tr><td>Seller's earnings ${money(B.eS)}</td><td>${B.ask!=null&&B.eS?x1(B.ask/B.eS):""}</td><td>${B.eS?x1(B.price/B.eS):""}</td></tr>
+   <tr><td>My earnings ${money(B.e1)}</td><td>${B.ask!=null&&B.e1?x1(B.ask/B.e1):""}</td><td>${B.e1?x1(B.price/B.e1):""}</td></tr>
+   <tr><td>Financing ceiling</td><td colspan="2" style="text-align:center">${money(B.maxP)}</td></tr>
+   <tr><td>Industry benchmark</td><td colspan="2" style="text-align:center;color:#888">not yet connected</td></tr></tbody></table>
+   <h2>Exit at year ${H} <span>· exit multiple ${x1(B.xm)}</span></h2>
+   <table><thead><tr><th class="l"></th><th class="m">Upside</th><th class="m">Base</th><th class="m">Downside</th></tr></thead><tbody>
+   <tr><td>Enterprise value</td><td class="m">${k(up.ev)}</td><td class="m">${k(ba.ev)}</td><td class="m">${k(dn.ev)}</td></tr>
+   <tr><td>Less debt left</td><td class="m">${k(-up.debt)}</td><td class="m">${k(-ba.debt)}</td><td class="m">${k(-dn.debt)}</td></tr>
+   <tr><td>Cash returned, after tax</td><td class="m">${k(up.fcf)}</td><td class="m">${k(ba.fcf)}</td><td class="m">${k(dn.fcf)}</td></tr>
+   <tr class="tot"><td>Equity multiple on ${money(st.equity)}</td>${[up,ba,dn].map(x=>`<td class="${x.mult==null?"":x.mult>=2?"cg":x.mult>=1?"ca":"cr"}">${x.mult==null?"—":x1(x.mult)}</td>`).join("")}</tr></tbody></table>
+  </div><div>
+   <h2>Coverage by scenario <span>· minimum ${mn.toFixed(2)}x</span></h2>${chart}
+   <h2>Earnings bridge</h2>
+   <table><tbody><tr><td>Seller's adjusted earnings</td><td>${money(B.eS)}</td></tr>
+   <tr><td>Add-backs not accepted</td><td>${money(-(B.eS-B.e1))}</td></tr>
+   <tr class="tot"><td>My earnings</td><td>${money(B.e1)}</td></tr></tbody></table>
+   ${hasConc?`<h2>Concentration</h2><table><tbody><tr><td>Largest customer</td><td class="l"><span class="bar" style="width:${Math.min(120,B.conc*2)}px"></span>${B.conc}%</td></tr></tbody></table>`:""}
+   <h2>Checks <span>· ${nP} pass · ${nO} open · ${nF} fail</span></h2>
+   <table><tbody>${open.length?open.map(c=>`<tr><td>${esc(c.name)}</td><td class="l" style="color:${c.status==="fail"?"var(--fail)":"#b8670f"};font-weight:700">${c.status==="fail"?"Fail":"Open"}</td></tr>`).join(""):`<tr><td>Every check passes.</td><td></td></tr>`}</tbody></table>
+  </div></div>
+  <div class="tf"><span>Details by party, add-backs and assumptions on page 2. Figures come from the seller's materials and have not been verified.</span><span>DealLens · one deal, four lenses</span></div>
+  </div></div>`;
+}
 function briefInner(){
   const B=LAST;if(!B)return "";const s=B.s,P=B.P,st=B.st,by=($("briefBy").value||"").trim();
   const bl=c=>c==="pass"?"Pass":c==="review"?"Open":c==="fail"?"Fail":c==="gap"?"Small gap":c==="na"?"Not needed":c;
@@ -154,24 +280,10 @@ function briefInner(){
   const TAG="Pre-LOI deal screening for searchers. One deal, four lenses: lender, investor, buyer, seller.";
   const nP=B.C.filter(c=>c.status==="pass").length,nO=B.C.filter(c=>c.status==="review").length,nF=B.C.filter(c=>c.status==="fail").length;
   const row=(c,a,b)=>`<tr class="${c}">${a}<td><span class="bp ${c}">${b}</span></td>`;
-  return `<div class="brief"><div class="sheet">
-  <div class="band"><div><div class="wm">Deal<i>Lens</i></div><div class="btag">${TAG}</div></div>
-   <div class="meta"><b>Deal brief</b>${stage?` · numbers from ${stage}`:""}<br>${dt}${by?"<br>Prepared by "+esc(by):""}</div></div>
-  <div class="body">
-  <h1>${esc(name)}</h1><p class="sub">${esc(s.dInd||"")}${s.dReg?" · "+esc(s.dReg):""}${n(s.emp)?" · "+n(s.emp)+" employees":""}${n(s.r2)?" · revenue "+money(n(s.r2)):""}</p>
-  <div class="verd ${B.vc}"><div class="row"><span class="t">${esc(B.vt)}</span><span class="tally"><span class="p">${nP} pass</span><span class="o">${nO} open</span><span class="f">${nF} fail</span></span></div>
-  ${B.fixes.length?`<ul>${B.fixes.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}</div>
-  <div class="kp"><div><span>${B.offer!=null?"My offer"+(B.ask!=null?" · asking "+money(B.ask):""):B.ask!=null?"Price (asking)":"Price (assumed)"}</span><b>${money(B.price)}</b></div>
-   <div><span>Seller's earnings → mine</span><b>${money(B.eS)} → ${money(B.e1)}</b></div>
-   <div><span>${P.sde?"Price ÷ earnings after a manager":"Price ÷ my earnings"}</span><b>${x1(P.sde&&B.e1-P.sal>0?B.realP/(B.e1-P.sal):B.impliedMult)}</b></div>
-   <div><span>Financing ceiling (not my offer)</span><b>${money(B.maxP)}</b></div>
-   <div><span>Bank loan${st.sized?" (sized to coverage)":st.capped?" (capped)":""}</span><b>${money(st.senior)}</b></div>
-   <div><span>${B.liab>0?"Seller note · liabilities taken on":"Seller note"}</span><b>${money(st.sn)}${B.liab>0?" · "+money(B.liab):""}</b></div>
-   <div><span>Equity: mine / investor needed</span><b>${money(B.own)} / ${money(B.inv)}</b></div>
-   <div><span>Coverage (min ${P.minDscr.toFixed(2)}x)</span><b style="font-size:11.5px">${cov}</b></div></div>
+  return `<div class="brief">${tsPage1(B,name,dt,by,stage)}<div class="sheet"><div class="band slim"><div class="wm">Deal<i>Lens</i></div><div class="meta"><b>${esc(name)}</b> · page 2</div></div><div class="body">
   <h2>One deal, four lenses</h2>
   ${[B.L.slice(0,2),B.L.slice(2)].filter(g=>g.length).map(g=>`<div class="views">${g.map(l=>`<div class="view ${l.c}"><h3>${l.k}<span class="bp ${l.c}">${l.lb||bl(l.c)}</span></h3><p class="q">${l.q}</p><dl>${l.d.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl><p class="r">${l.r.split(/(?<=[.])\s+/).filter((x,i)=>l.k==="Investor"?i!==1&&i<4:i<2).join(" ")}</p></div>`).join("")}</div>`).join("")}
-  </div></div><div class="sheet"><div class="band slim"><div class="wm">Deal<i>Lens</i></div><div class="meta"><b>${esc(name)}</b> · page 2</div></div><div class="body">
+  
   ${tests.length?`<h2>The investor's tests</h2><table><thead><tr><th>Test</th><th>Result</th><th>Evidence</th></tr></thead><tbody>${tests.map(c=>row(c.status,`<td style="white-space:nowrap">${esc(c.name.replace("Investor test ",""))}</td>`,bl(c.status))+`<td>${esc(c.why)}</td></tr>`).join("")}</tbody></table>`:""}
   ${thesis||thc?`<h2>Why me: the thesis</h2>${thesis?`<p class="th">${esc(thesis)}</p>`:""}${thc?`<p style="margin:7px 0 0"><span class="bp ${thc.status}">${s.thFit?THL[s.thFit]+" fit":"Not judged yet"}</span> ${esc(s.thNote||"")}</p>`:""}`:""}
   ${abr.length?`<h2>Add-backs: from the seller's earnings to mine</h2><table><thead><tr><th>Add-back</th><th>Amount</th><th>My call</th><th>Question for the owner</th></tr></thead><tbody>${abr.map(r=>{const a=(parseFloat(r.amt)||0)/1000,c=r.st==="accept"?"pass":r.st==="reject"?"fail":"review";return `<tr class="${c}"><td>${esc(r.d||ABT[r.t][0])}</td><td class="n">${money(a)}</td><td><span class="bp ${c}">${ABS[r.st]}</span></td><td>${r.st==="accept"?"Accepted; evidence kept for the lender.":ABT[r.t][1]}</td></tr>`}).join("")}</tbody></table><p class="sum">Seller's adjusted earnings ${money(B.eS)}; add-backs accepted ${money(B.AB.acc)} of ${money(B.AB.tot)}; my earnings ${money(B.e1)}.</p>`:""}
@@ -181,8 +293,8 @@ function briefInner(){
   <div class="foot">Assumptions: ${P.pack==="sba"?"SBA 7(a) loan":"conventional bank loan"} at ${(P.rate*100).toFixed(2)}% over ${P.term} years, minimum coverage ${P.minDscr.toFixed(2)}x${P.pack==="sba"?", loan cap "+money(P.cap):""}; seller note ${(P.sn*100).toFixed(0)}% of price at ${(P.snRate*100).toFixed(0)}% over ${P.snTerm} years; equipment spending ${(P.capex*100).toFixed(0)}% of earnings${P.living?"; buyer's living needs "+money(P.living)+" a year":""}. Base case assumes no growth and the same price multiple at exit. Investor equity is an assumption for testing, not a commitment. Figures come from the seller's materials and have not been verified. Analysis support only, not lending or investment advice.</div>
   <div class="mark"><span><b>DealLens</b> · ${TAG}</span><span>${dt}</span></div></div></div>`;
 }
-function briefDraw(){$("briefDoc").innerHTML=`<style>${BRIEF_CSS.replace("body{margin:0;background:#fff}","")}</style>`+briefInner()}
-function briefFile(){const nm=((LAST&&LAST.s.dName)||"deal").replace(" (simulation)","");return {fn:"DealLens-brief-"+nm.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+".html",html:`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deal brief · ${esc(nm)}</title><style>${BRIEF_CSS}body{padding:18px 10px}</style></head><body>${briefInner()}</body></html>`}}
+function briefDraw(){$("briefDoc").innerHTML=`<style>${BRIEF_CSS.replace("body{margin:0;background:#fff}","")}${TS_CSS}</style>`+briefInner()}
+function briefFile(){const nm=((LAST&&LAST.s.dName)||"deal").replace(" (simulation)","");return {fn:"DealLens-brief-"+nm.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+".html",html:`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deal brief · ${esc(nm)}</title><style>${BRIEF_CSS}${TS_CSS}body{padding:18px 10px}</style></head><body>${briefInner()}</body></html>`}}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="briefBtn"){try{$("briefBy").value=store.get("trial-brief-by")||""}catch(x){}briefDraw();$("briefMsg").textContent="";$("briefWrap").hidden=false;$("briefWrap").scrollTop=0}});
 $("briefBy").addEventListener("input",()=>{store.set("trial-brief-by",$("briefBy").value);briefDraw()});
 const briefHide=()=>{$("briefWrap").hidden=true;document.querySelectorAll(".html2canvas-container").forEach(e=>e.remove());const v=$("verdict");if(v&&v.scrollIntoView)v.scrollIntoView({block:"start"})};
@@ -451,8 +563,8 @@ function render0(){
     };
   }
 
-  LAST={s,C,L,sim,AB,ABR,eS,e1,price,ask,offer,liab,realP,impliedMult:realMult,st,maxP,P,own,inv,fixes,eqGap,dLFY,dAvg,isSim,vt:($("verdict").querySelector(".vtitle")||{}).textContent||"",vp:($("verdict").querySelector(".vhead .pill")||{}).textContent||"",vc:(($("verdict").querySelector(".vhead .pill")||{}).className||"").replace("pill","").trim()};
-  $("verdict").insertAdjacentHTML("beforeend",`<div class="savebar"><button type="button" id="saveJ">Save to journal</button><button type="button" id="briefBtn" style="background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:8px 16px">Export deal brief (PDF)</button><span class="note">A two-page report to send to your investor, lender or partner.</span><span class="note" id="saveJm"></span></div>`);
+  LAST={r0,r1,r2,e0,conc,M,g,xm,tsH:Math.min(7,Math.max(3,Math.round(H))),s,C,L,sim,AB,ABR,eS,e1,price,ask,offer,liab,realP,impliedMult:realMult,st,maxP,P,own,inv,fixes,eqGap,dLFY,dAvg,isSim,vt:($("verdict").querySelector(".vtitle")||{}).textContent||"",vp:($("verdict").querySelector(".vhead .pill")||{}).textContent||"",vc:(($("verdict").querySelector(".vhead .pill")||{}).className||"").replace("pill","").trim()};
+  $("verdict").insertAdjacentHTML("beforeend",`<div class="savebar"><button type="button" id="saveJ">Save to journal</button><button type="button" id="briefBtn" style="background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:8px 16px">Export deal tearsheet (PDF)</button><span class="note">A two-page report to send to your investor, lender or partner.</span><span class="note" id="saveJm"></span></div>`);
   $("saveJ").onclick=()=>{const fl=C.filter(c=>c.status==="fail"),rv=C.filter(c=>c.status==="review");
     const v=jUpsert({date:new Date().toISOString().slice(0,10),name:s.dName||"Deal",ind:s.dInd,reg:s.dReg,price,basis:offer!=null?"Offer":ask!=null?"Asking":"Assumed",earn:e1,etype:P.sde?"SDE":"EBITDA",bank:maxP,lender:lenderS,investor:invS==="na"?"":invS,
       reason:`Coverage ${x2(dLFY)} vs ${P.minDscr.toFixed(2)}x. ${(fl.length?fl:rv).slice(0,2).map(c=>c.name).join("; ")||"No open flags"}`,src:"Deal screen",kind:"screen",mode,inputs:s,th:thV,sim:sim?{ea:sim.ea,pm:sim.pm,cov:sim.cov,src:sim.src,tests:sim.tests,th:sim.th}:null});
