@@ -80,30 +80,6 @@ function model(s){
 }
 
 
-function renderCmp(s){
-  const keys=Object.keys(GS);if(!keys.length){$("cmpBox").hidden=true;return}
-  const hasTh=true,TM=thMap(),mx=n(s.maxConc)||20;
-  const rows=keys.map(k=>{const g=GS[k],d=Object.assign({},s,{basis:g[3],salary:0.15}),M=model(d),P=M.P,e=g[4],ask=g[5];
-    const ea=P.sde?e-P.sal:e,pm=ea>0?ask/ea:null,st=M.structure(ask,e),cov=M.dscr(e,st);
-    let maxP=null;for(let p=0.25;p<=60;p+=0.05){const t=M.structure(p,e);if(t.equity<=P.eqAvail+1e-9&&M.dscr(e,t)>=P.minDscr)maxP=p;else if(maxP!==null)break}
-    const uc=/under contract/i.test(g[0]);
-    const T=[["Sector",s.inds.includes(g[1])?"pass":"fail",s.inds.includes(g[1])?g[1]:g[1]+" is outside the buy box"],
-      ["Size",ea>=0.6-1e-9&&ea<=2+1e-9?"pass":"fail",money(ea)+" after a manager (range $0.6M to $2M)"],
-      (()=>{const lim=Math.min(maxP==null?0:maxP,5*ea),ok=maxP!=null&&maxP>=ask-0.03&&pm!=null&&pm<=5.05;return ["Price",ok?"pass":"review",ok?"Asking price is affordable and about 5x or less":maxP==null?"No price works with this buy box":"Offer about "+money(lim)+" ("+x1(lim/ea)+"): asking is "+(pm>5.05?"above about 5x":"above what your equity can carry")]})(),
-      ["Customers",g[7]===""?"review":g[7]<=mx?"pass":"fail",g[7]===""?"Not disclosed":"Top customer "+g[7]+"%"],
-      ["Available",uc?"fail":"pass",uc?"Under contract to another buyer":"Open"]];
-    const hard=T.some(t=>t[1]==="fail"),pass=T.filter(t=>t[1]==="pass").length,th=TM[k]?TM[k][0]:TH[k]?TH[k][0]:"";
-    return {k,g,ea,pm,cov,maxP,T,hard,pass,th,score:(hard?-100:0)+pass*10+(th==="strong"?2:th==="partial"?1:0)+Math.min(ea,2)/4}});
-  rows.sort((a,b)=>b.score-a.score);
-  const thL={strong:["pass","Strong"],partial:["review","Partial"],weak:["fail","Weak"]};
-  $("cmpBox").innerHTML=`<div class="eyebrow">All listings · teaser stage</div>
-    <h2>Compare listings on what a teaser can show</h2>
-    <p class="note" style="font-size:13px">Ownable, sturdy and a real seller need the CIM or a call, so every teaser scores about the same on those. This table ranks only on what a teaser does show: sector, size, price, customers and whether the business is still available. A price above what you can pay is not a dead end: it tells you where to offer.</p>
-    <div class="tscroll"><table><thead><tr><th>Listing</th><th>Earnings after a manager</th><th>Asking ÷ earnings</th><th>Coverage at asking</th><th>Most you can pay</th>${rows[0].T.map(t=>`<th>${t[0]}</th>`).join("")}${hasTh?"<th>Your thesis</th>":""}<th></th></tr></thead><tbody>${rows.map(r=>`<tr${r.hard?' style="opacity:.55"':""}><td>${r.k}<div class="note">${esc(r.g[0])}</div></td><td class="num">${money(r.ea)}</td><td class="num">${r.pm==null?"—":x1(r.pm)}</td><td class="num">${x2(r.cov)}</td><td class="num">${money(r.maxP)}</td>${r.T.map(t=>`<td title="${esc(t[2])}"><span class="pill ${t[1]}">${t[1]==="pass"?"Pass":t[1]==="review"?"Check":"No"}</span></td>`).join("")}${hasTh?`<td>${r.th?`<span class="pill ${thL[r.th][0]}">${thL[r.th][1]}</span>`:"—"}</td>`:""}<td><button type="button" class="cmpOpen" data-k="${r.k}">Open</button></td></tr>`).join("")}</tbody></table></div>
-    <p class="note">Faded rows fail on sector, size, customers or availability. Hover a result for the reason. "Your thesis" shows the fit you set on each deal; open a listing to set it. "Check" on price shows where to offer; on customers, the teaser doesn't say.</p>`;
-  document.querySelectorAll(".cmpOpen").forEach(b=>b.onclick=()=>{const sel=$("dealSel");sel.value=b.dataset.k;sel.dispatchEvent(new Event("change"))});
-}
-
 let LAST=null;
 const BRIEF_CSS=`*{box-sizing:border-box}body{margin:0;background:#fff}
 .brief{--ink:#18221f;--muted:#5d6b66;--line:#d9dfdb;--accent:#006644;--soft:#e0efe9;--deep:#006644;--pass:#2f7d4f;--passbg:#e3f2e8;--review:#9a6a00;--reviewbg:#fbf0d5;--fail:#b23a2e;--failbg:#f8e1dd;
@@ -372,7 +348,7 @@ $("impGo").addEventListener("click",()=>{const t=$("impTxt").value.trim();if(!t)
 
 function noEarn(){const has=parseFloat($("e1").value)>0;document.body.classList.toggle("noearn",!has);if(has)return;
   $("verdict").innerHTML='<div class="eyebrow">Not enough to judge yet</div><div class="vhead"><h2 class="vtitle">Enter the latest earnings to screen this deal</h2></div><p class="note" style="font-size:13px">A listing that gives revenue but no earnings (or a placeholder such as $1) cannot be screened. Ask the broker for adjusted EBITDA or SDE for the last two or three years, then enter it under "Earnings latest" in the deal form. The lender, investor, buyer and seller views, the checks and the stress test appear once it is in.</p>';
-  ["mkBox","abQ","cmpBox"].forEach(k=>{if($(k))$(k).hidden=true})}
+  ["mkBox","abQ"].forEach(k=>{if($(k))$(k).hidden=true})}
 function render(){try{render0()}finally{try{noEarn()}catch(e){}}}
 function render0(){
   document.body.dataset.mode=mode||"";
@@ -458,7 +434,7 @@ function render0(){
   let lo=null,hi=null,topBind="",sim=null;const isSim=s.bb==="marjorie";
   const thCode=(s.dName||"").slice(0,7),thV=s.thFit||"";
   if(GS[thCode]){const m=thMap();if(thV)m[thCode]=[thV,s.thNote||""];else delete m[thCode];store.set("bsim-thfit-v1",JSON.stringify(m))}
-  $("simSec").hidden=!isSim;$("mkBox").hidden=true;$("cmpBox").hidden=!(isSim&&mode==="yes");if(isSim&&mode==="yes")renderCmp(s);const isPart=s.bb==="partner";$("partSec").hidden=!isPart;
+  $("simSec").hidden=!isSim;$("mkBox").hidden=true;const isPart=s.bb==="partner";$("partSec").hidden=!isPart;
   if(mode==="yes"){
     const step=0.025;
     for(let E=0.1;E<=12;E+=step){const t=M.structure(P.mult*E,E);const ok=t.equity<=P.eqAvail+1e-9&&M.dscr(E,t)>=P.minDscr;if(ok){if(lo===null)lo=E;hi=E}else if(lo!==null&&M.dscr(E,t)>=P.minDscr)break;}
