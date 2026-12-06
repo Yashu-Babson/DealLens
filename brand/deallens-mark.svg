@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="DealLens">
+  <rect x="8.5" y="7.5" width="7" height="9" fill="#d9822b" fill-opacity="0.28"/>
+  <rect x="3" y="4" width="12.5" height="12.5" rx="2.5" stroke="#14212e" stroke-width="1.4"/>
+  <rect x="8.5" y="7.5" width="12.5" height="12.5" rx="2.5" stroke="#d9822b" stroke-width="1.4"/>
+</svg>
